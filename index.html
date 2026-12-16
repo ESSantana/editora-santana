@@ -59,11 +59,12 @@
           linkLivro: "#catalogo",
           amostraTexto: "Amostra ainda não disponível..."
         },
-                  titulo: "Matemática: A Luz da Ciência Caderno de Questões",
+        {
+          titulo: "Matemática: A Luz da Ciência Caderno de Questões",
           categoria: "educacao",
-          imagemCapa: ""C:\Users\joicy\Downloads\WhatsApp Image 2026-12-16 at 18.18.47.jpeg"",
+          imagemCapa: "./caderno-matematica.jpg", // Suba este arquivo no repositório do GitHub na mesma pasta do index.html
           sinopse: "Matemática básica no papel.",
-          linkLivro: "",
+          linkLivro: "#catalogo",
           amostraTexto: "Amostra disponível na Amazon"
         }
       ]
@@ -263,7 +264,6 @@
     .line-card h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
     .line-card p { font-family: 'Inter', sans-serif; font-size: 0.875rem; margin-bottom: 0; }
 
-    /* Formulários (Login e Contato) */
     .form-card {
       max-width: 520px;
       margin: 2rem auto;
@@ -299,7 +299,6 @@
     }
     .status-msg.show { display: block; }
 
-    /* Busca */
     .search-box {
       display: flex;
       gap: 0.6rem;
@@ -327,7 +326,6 @@
     }
     .tag-chip:hover { border-color: var(--text-ink); }
 
-    /* Modal Leitor */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.6);
       display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
@@ -373,7 +371,6 @@
   </header>
 
   <main>
-    <!-- ABA 1: CATÁLOGO -->
     <section id="tab-catalogo" class="tab-panel active">
       <div class="hero">
         <span class="hero-tag" id="heroTag"></span>
@@ -418,7 +415,6 @@
       </div>
     </section>
 
-    <!-- ABA 2: LOGIN -->
     <section id="tab-login" class="tab-panel">
       <div class="section-wrap">
         <div class="form-card" id="loginCardForm">
@@ -453,7 +449,6 @@
       </div>
     </section>
 
-    <!-- ABA 3: CONTATO -->
     <section id="tab-contato" class="tab-panel">
       <div class="section-wrap">
         <div class="form-card">
@@ -482,7 +477,6 @@
       </div>
     </section>
 
-    <!-- ABA 4: BUSCA -->
     <section id="tab-busca" class="tab-panel">
       <div class="section-wrap">
         <div class="section-header">
@@ -503,6 +497,7 @@
         <div class="quick-tags">
           <span>Sugestões:</span>
           <button class="tag-chip" onclick="setSearchTerm('Matemática')">Matemática</button>
+          <button class="tag-chip" onclick="setSearchTerm('Caderno')">Caderno</button>
           <button class="tag-chip" onclick="setSearchTerm('Ansiedade')">Ansiedade</button>
           <button class="tag-chip" onclick="setSearchTerm('Estoicismo')">Estoicismo</button>
           <button class="tag-chip" onclick="setSearchTerm('educacao')">Educação</button>
@@ -520,7 +515,6 @@
     <div id="footerLinks"></div>
   </footer>
 
-  <!-- MODAL LEITOR DE AMOSTRA -->
   <div class="modal-backdrop" id="readerModal" onclick="closeReader()">
     <div class="reader-modal" onclick="event.stopPropagation()">
       <div class="reader-header">
@@ -543,7 +537,6 @@
       </svg>
     `;
 
-    // Aplica cores e textos do CONFIG_SITE
     document.documentElement.style.setProperty('--bg-paper', CONFIG_SITE.corFundoPagina);
     document.documentElement.style.setProperty('--text-ink', CONFIG_SITE.corTextoPrincipal);
     document.documentElement.style.setProperty('--accent-color', CONFIG_SITE.corDestaque);
@@ -554,7 +547,6 @@
       ? `<img src="${CONFIG_SITE.imagemLogo}" alt="${CONFIG_SITE.nomeEditora}" class="brand-logo-img"><span class="brand-name">${CONFIG_SITE.nomeEditora}</span>`
       : `<div class="monogram">${CONFIG_SITE.siglaLogo}</div><span class="brand-name">${CONFIG_SITE.nomeEditora}</span>`;
 
-    // Renderiza botões interativos do Instagram
     if (CONFIG_SITE.linkInstagram) {
       const labelInsta = CONFIG_SITE.instagram ? `Instagram (${CONFIG_SITE.instagram})` : 'Instagram';
       document.getElementById('headerInstaWrap').innerHTML = `
@@ -595,7 +587,6 @@
     document.getElementById('footerLinks').innerHTML =
       `Contato: <a href="mailto:${CONFIG_SITE.emailContato}" style="color:inherit;">${CONFIG_SITE.emailContato}</a>${instaFooterLink}`;
 
-    // Controle de Abas
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -611,7 +602,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Card de Livro reutilizável
     function createBookCard(livro, index) {
       const isEdu = livro.categoria === 'educacao';
       const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
@@ -635,14 +625,13 @@
           <p class="book-synopsis">${livro.sinopse}</p>
           <div class="book-actions">
             <button class="btn btn-outline" onclick="openReader(${index})">Ler Amostra</button>
-            <a href="${livro.linkLivro}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Livro</a>
+            <a href="${livro.linkLivro || '#catalogo'}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Livro</a>
           </div>
         </div>
       `;
       return card;
     }
 
-    // Catálogo
     function renderCatalog(filtro = 'todos', btnElement = null) {
       if (btnElement) {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -658,7 +647,6 @@
       });
     }
 
-    // Busca
     function runSearch() {
       const term = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const grid = document.getElementById('searchGrid');
@@ -691,7 +679,6 @@
       runSearch();
     }
 
-    // Login (localStorage)
     const LOGIN_KEY = 'editora_santana_user';
 
     function updateLoginUI() {
@@ -729,14 +716,12 @@
       updateLoginUI();
     }
 
-    // Contato
     function handleContact(event) {
       event.preventDefault();
       document.getElementById('contactStatus').classList.add('show');
       event.target.reset();
     }
 
-    // Modal Leitor
     function openReader(index) {
       const livro = CONFIG_SITE.livros[index];
       document.getElementById('modalCollection').textContent = livro.categoria === 'educacao' ? 'Santana Educação' : 'Santana Histórias';
