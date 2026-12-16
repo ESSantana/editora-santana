@@ -20,6 +20,7 @@
       imagemLogo: "./Logo elegante.jpg",
       emailContato: "editorasantana.oficial@gmail.com",
       instagram: "@editorasantanaofc",
+      linkInstagram: "https://www.instagram.com/editorasantanaofc/", // Deixe "" para esconder os botões do Instagram
 
       // 2. CORES DO SITE (Use códigos hexadecimais, ex: #1E3A5F)
       corFundoPagina: "#FAF8F5",
@@ -95,6 +96,12 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
     .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit; cursor: pointer; }
     .monogram {
       width: 40px; height: 40px;
@@ -126,6 +133,41 @@
       color: #FFFFFF;
     }
 
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-ink);
+      background: #FFF;
+      border: 1px solid rgba(0,0,0,0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .insta-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-color);
+      box-shadow: 0 6px 14px -8px rgba(0,0,0,0.25);
+    }
+    .insta-btn:active {
+      transform: translateY(0);
+    }
+    .insta-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .insta-btn-wide {
+      width: 100%;
+      justify-content: center;
+      border-radius: 6px;
+      padding: 0.72rem 1rem;
+      margin-top: 0.75rem;
+    }
+
     main { flex: 1; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
@@ -145,531 +187,4 @@
       color: var(--accent-color);
       margin-bottom: 1rem;
     }
-    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.1; max-width: 760px; margin: 0 auto 1.2rem; }
-    .hero p { font-family: 'Lora', serif; font-size: 1.08rem; color: #57534E; max-width: 600px; margin: 0 auto 2rem; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.72rem 1.4rem; border-radius: 6px;
-      font-size: 0.9rem; font-weight: 500; text-decoration: none;
-      cursor: pointer; border: 1px solid transparent; transition: 0.2s;
-    }
-    .btn-primary { background: var(--text-ink); color: #FFF; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-outline { background: transparent; border-color: rgba(0,0,0,0.18); color: var(--text-ink); }
-    .btn-outline:hover { border-color: var(--text-ink); background: #FFF; }
-
-    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4.5rem; }
-    .section-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      flex-wrap: wrap; gap: 1rem; margin-bottom: 2.2rem;
-      border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.9rem;
-    }
-    .section-header h2 { font-size: 2.2rem; }
-    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 0.45rem 1rem; border-radius: 999px;
-      border: 1px solid rgba(0,0,0,0.15); background: #FFF;
-      color: #57534E; font-size: 0.85rem; cursor: pointer;
-    }
-    .filter-btn.active { background: var(--text-ink); color: #FFF; border-color: var(--text-ink); }
-
-    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
-    .book-card {
-      background: #FFF; border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.2s;
-    }
-    .book-card:hover { transform: translateY(-4px); }
-
-    .book-cover {
-      height: 290px; padding: 1.75rem;
-      display: flex; flex-direction: column; justify-content: space-between;
-      color: #FFF;
-    }
-    .book-cover-img { width: 100%; height: 290px; object-fit: cover; display: block; }
-    .cover-badge { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
-    .cover-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; font-weight: 700; }
-    .cover-imprint { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 0.5rem; }
-
-    .book-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-    .collection-pill {
-      display: inline-block; width: fit-content; font-size: 0.75rem; font-weight: 600;
-      padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.75rem; color: #FFF;
-    }
-    .book-title { font-size: 1.4rem; margin-bottom: 0.5rem; line-height: 1.25; }
-    .book-synopsis { font-size: 0.9rem; color: #57534E; margin-bottom: 1.5rem; flex: 1; }
-    .book-actions { display: flex; gap: 0.5rem; }
-    .book-actions .btn { flex: 1; padding: 0.6rem 0.75rem; font-size: 0.825rem; }
-
-    .about-box {
-      background: #FFF; border-top: 1px solid rgba(0,0,0,0.08);
-      padding: 4rem 1.5rem;
-    }
-    .about-container { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .about-container h2 { font-size: 2.1rem; margin-bottom: 1rem; }
-    .about-container p { font-family: 'Lora', serif; color: #57534E; margin-bottom: 1rem; }
-    .lines-box { display: flex; flex-direction: column; gap: 1rem; }
-    .line-card { padding: 1.2rem; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; background: var(--bg-paper); }
-    .line-card h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
-    .line-card p { font-family: 'Inter', sans-serif; font-size: 0.875rem; margin-bottom: 0; }
-
-    /* Formulários (Login e Contato) */
-    .form-card {
-      max-width: 520px;
-      margin: 2rem auto;
-      background: #FFF;
-      border: 1px solid rgba(0,0,0,0.09);
-      border-radius: 10px;
-      padding: 2rem;
-    }
-    .form-card h2 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .form-card .sub { color: #57534E; font-size: 0.92rem; margin-bottom: 1.5rem; }
-    .form-group { margin-bottom: 1.1rem; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.7rem 0.85rem;
-      border: 1px solid rgba(0,0,0,0.18);
-      border-radius: 6px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.92rem;
-      background: var(--bg-paper);
-      color: var(--text-ink);
-    }
-    .form-group textarea { min-height: 120px; resize: vertical; }
-    .status-msg {
-      margin-top: 1rem;
-      padding: 0.75rem 1rem;
-      border-radius: 6px;
-      background: #ECFDF5;
-      color: #065F46;
-      font-size: 0.88rem;
-      display: none;
-    }
-    .status-msg.show { display: block; }
-
-    /* Busca */
-    .search-box {
-      display: flex;
-      gap: 0.6rem;
-      margin-bottom: 1.2rem;
-      flex-wrap: wrap;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.75rem 1rem;
-      border: 1px solid rgba(0,0,0,0.18);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #FFF;
-      color: var(--text-ink);
-    }
-    .quick-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: center; font-size: 0.85rem; color: #57534E; }
-    .tag-chip {
-      background: #FFF;
-      border: 1px solid rgba(0,0,0,0.14);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .tag-chip:hover { border-color: var(--text-ink); }
-
-    /* Modal Leitor */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .reader-modal {
-      background: var(--bg-paper); max-width: 650px; width: 100%; max-height: 85vh;
-      border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
-    }
-    .reader-header {
-      background: #FFF; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.08);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .reader-content { padding: 2rem; overflow-y: auto; font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.8; white-space: pre-line; }
-
-    footer {
-      max-width: 1100px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; color: #57534E;
-      border-top: 1px solid rgba(0,0,0,0.08);
-    }
-
-    @media (max-width: 768px) {
-      .about-container { grid-template-columns: 1fr; gap: 2rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="nav-container">
-      <div class="brand" id="brandContainer" onclick="switchTab('catalogo')"></div>
-      <nav class="tabs-nav" aria-label="Abas principais">
-        <button class="tab-btn active" data-tab="catalogo" onclick="switchTab('catalogo')">Catálogo</button>
-        <button class="tab-btn" data-tab="login" onclick="switchTab('login')">Login</button>
-        <button class="tab-btn" data-tab="contato" onclick="switchTab('contato')">Contato</button>
-        <button class="tab-btn" data-tab="busca" onclick="switchTab('busca')">Busca</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- ABA 1: CATÁLOGO -->
-    <section id="tab-catalogo" class="tab-panel active">
-      <div class="hero">
-        <span class="hero-tag" id="heroTag"></span>
-        <h1 id="heroTitle"></h1>
-        <p id="heroSub"></p>
-        <div style="display:flex; justify-content:center; gap:0.8rem; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="document.getElementById('catalogoGridSection').scrollIntoView({behavior:'smooth'})">Ver Livros</button>
-          <button class="btn btn-outline" onclick="switchTab('busca')">Buscar no Catálogo</button>
-        </div>
-      </div>
-
-      <div id="catalogoGridSection" class="section-wrap">
-        <div class="section-header">
-          <h2>Catálogo Digital</h2>
-          <div class="filters">
-            <button class="filter-btn active" onclick="renderCatalog('todos', this)">Todos</button>
-            <button class="filter-btn" onclick="renderCatalog('educacao', this)">Santana Educação</button>
-            <button class="filter-btn" onclick="renderCatalog('historias', this)">Santana Histórias</button>
-          </div>
-        </div>
-        <div class="books-grid" id="catalogGrid"></div>
-      </div>
-
-      <div class="about-box">
-        <div class="about-container">
-          <div>
-            <h2 id="aboutTitle"></h2>
-            <p id="aboutText1"></p>
-            <p id="aboutText2"></p>
-          </div>
-          <div class="lines-box">
-            <div class="line-card">
-              <h3 id="titleLineEdu">Coleção Santana Educação</h3>
-              <p id="descLineEdu"></p>
-            </div>
-            <div class="line-card">
-              <h3 id="titleLineFic">Coleção Santana Histórias</h3>
-              <p id="descLineFic"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 2: LOGIN -->
-    <section id="tab-login" class="tab-panel">
-      <div class="section-wrap">
-        <div class="form-card" id="loginCardForm">
-          <h2>Login</h2>
-          <p class="sub">Acesse sua conta de leitor ou membro da Editora Santana.</p>
-          <form onsubmit="handleLogin(event)">
-            <div class="form-group">
-              <label for="loginNome">Nome</label>
-              <input type="text" id="loginNome" required placeholder="Seu nome" />
-            </div>
-            <div class="form-group">
-              <label for="loginEmail">E-mail</label>
-              <input type="email" id="loginEmail" required placeholder="seu@email.com" />
-            </div>
-            <div class="form-group">
-              <label for="loginSenha">Senha</label>
-              <input type="password" id="loginSenha" required placeholder="••••••••" />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
-          </form>
-        </div>
-
-        <div class="form-card" id="loginCardLogged" style="display:none;">
-          <h2>Olá, <span id="loggedUserName"></span>!</h2>
-          <p class="sub">Sessão ativa no navegador (<span id="loggedUserEmail"></span>).</p>
-          <p style="font-size:0.9rem; color:#57534E; margin-bottom:1.5rem;">Você está conectado à área de leitores da Editora Santana.</p>
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="switchTab('catalogo')">Ir para o Catálogo</button>
-            <button class="btn btn-outline" onclick="handleLogout()">Sair</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 3: CONTATO -->
-    <section id="tab-contato" class="tab-panel">
-      <div class="section-wrap">
-        <div class="form-card">
-          <h2>Contato</h2>
-          <p class="sub" id="contactInfoText"></p>
-          <form onsubmit="handleContact(event)">
-            <div class="form-group">
-              <label for="contatoNome">Seu nome</label>
-              <input type="text" id="contatoNome" required placeholder="Como podemos te chamar?" />
-            </div>
-            <div class="form-group">
-              <label for="contatoEmail">Seu e-mail</label>
-              <input type="email" id="contatoEmail" required placeholder="seu@email.com" />
-            </div>
-            <div class="form-group">
-              <label for="contatoMensagem">Mensagem</label>
-              <textarea id="contatoMensagem" required placeholder="Escreva sua dúvida, sugestão ou mensagem..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Mensagem</button>
-          </form>
-          <div class="status-msg" id="contactStatus">
-            Mensagem registrada na tela! Para envio direto por e-mail, você também pode escrever para o endereço oficial da editora no rodapé.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 4: BUSCA -->
-    <section id="tab-busca" class="tab-panel">
-      <div class="section-wrap">
-        <div class="section-header">
-          <h2>Buscar Livros</h2>
-        </div>
-
-        <div class="search-box">
-          <input
-            type="search"
-            id="searchInput"
-            class="search-input"
-            placeholder="Digite título, tema, sinopse ou coleção..."
-            oninput="runSearch()"
-          />
-          <button class="btn btn-outline" onclick="clearSearch()">Limpar</button>
-        </div>
-
-        <div class="quick-tags">
-          <span>Sugestões:</span>
-          <button class="tag-chip" onclick="setSearchTerm('Matemática')">Matemática</button>
-          <button class="tag-chip" onclick="setSearchTerm('Ansiedade')">Ansiedade</button>
-          <button class="tag-chip" onclick="setSearchTerm('Estoicismo')">Estoicismo</button>
-          <button class="tag-chip" onclick="setSearchTerm('educacao')">Educação</button>
-          <button class="tag-chip" onclick="setSearchTerm('historias')">Histórias</button>
-        </div>
-
-        <p id="searchCount" style="font-size:0.9rem; color:#57534E; margin-bottom:1.5rem;"></p>
-        <div class="books-grid" id="searchGrid"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div id="footerCopy"></div>
-    <div id="footerLinks"></div>
-  </footer>
-
-  <!-- MODAL LEITOR DE AMOSTRA -->
-  <div class="modal-backdrop" id="readerModal" onclick="closeReader()">
-    <div class="reader-modal" onclick="event.stopPropagation()">
-      <div class="reader-header">
-        <div>
-          <span id="modalCollection" style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#57534E;"></span>
-          <h3 id="modalTitle" style="font-size:1.35rem;"></h3>
-        </div>
-        <button class="btn btn-outline" onclick="closeReader()" style="padding:0.4rem 0.85rem;">Fechar</button>
-      </div>
-      <div class="reader-content" id="modalBody"></div>
-    </div>
-  </div>
-
-  <script>
-    // Aplica cores e textos do CONFIG_SITE
-    document.documentElement.style.setProperty('--bg-paper', CONFIG_SITE.corFundoPagina);
-    document.documentElement.style.setProperty('--text-ink', CONFIG_SITE.corTextoPrincipal);
-    document.documentElement.style.setProperty('--accent-color', CONFIG_SITE.corDestaque);
-
-    document.title = CONFIG_SITE.nomeEditora;
-    const brandContainer = document.getElementById('brandContainer');
-    brandContainer.innerHTML = CONFIG_SITE.imagemLogo
-      ? `<img src="${CONFIG_SITE.imagemLogo}" alt="${CONFIG_SITE.nomeEditora}" class="brand-logo-img"><span class="brand-name">${CONFIG_SITE.nomeEditora}</span>`
-      : `<div class="monogram">${CONFIG_SITE.siglaLogo}</div><span class="brand-name">${CONFIG_SITE.nomeEditora}</span>`;
-
-    document.getElementById('heroTag').textContent = CONFIG_SITE.etiquetaTopo;
-    document.getElementById('heroTitle').textContent = CONFIG_SITE.tituloPrincipal;
-    document.getElementById('heroSub').textContent = CONFIG_SITE.subtituloPrincipal;
-
-    document.getElementById('aboutTitle').textContent = CONFIG_SITE.tituloSobre;
-    document.getElementById('aboutText1').textContent = CONFIG_SITE.textoSobre1;
-    document.getElementById('aboutText2').textContent = CONFIG_SITE.textoSobre2;
-    document.getElementById('titleLineEdu').style.color = CONFIG_SITE.corEducacao;
-    document.getElementById('titleLineFic').style.color = CONFIG_SITE.corHistorias;
-    document.getElementById('descLineEdu').textContent = CONFIG_SITE.descricaoEducacao;
-    document.getElementById('descLineFic').textContent = CONFIG_SITE.descricaoHistorias;
-
-    document.getElementById('contactInfoText').textContent =
-      `Fale com a ${CONFIG_SITE.nomeEditora} pelo e-mail ${CONFIG_SITE.emailContato}` +
-      (CONFIG_SITE.instagram ? ` ou pelo Instagram ${CONFIG_SITE.instagram}.` : '.');
-
-    document.getElementById('footerCopy').innerHTML = `<strong>${CONFIG_SITE.nomeEditora}</strong> — Todos os direitos reservados © ${new Date().getFullYear()}`;
-    document.getElementById('footerLinks').innerHTML =
-      `Contato: <a href="mailto:${CONFIG_SITE.emailContato}" style="color:inherit;">${CONFIG_SITE.emailContato}</a>` +
-      (CONFIG_SITE.instagram ? ` • Instagram: ${CONFIG_SITE.instagram}` : '');
-
-    // Controle de Abas
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-
-      const targetPanel = document.getElementById('tab-' + tabName);
-      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-      if (targetPanel) targetPanel.classList.add('active');
-      if (targetBtn) targetBtn.classList.add('active');
-
-      if (tabName === 'busca') {
-        runSearch();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Card de Livro reutilizável
-    function createBookCard(livro, index) {
-      const isEdu = livro.categoria === 'educacao';
-      const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
-      const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
-
-      const capaHtml = livro.imagemCapa
-        ? `<img src="${livro.imagemCapa}" alt="${livro.titulo}" class="book-cover-img">`
-        : `<div class="book-cover" style="background-color: ${corTema};">
-             <span class="cover-badge">${nomeColecao}</span>
-             <div class="cover-title">${livro.titulo}</div>
-             <div class="cover-imprint">${CONFIG_SITE.nomeEditora}</div>
-           </div>`;
-
-      const card = document.createElement('article');
-      card.className = 'book-card';
-      card.innerHTML = `
-        ${capaHtml}
-        <div class="book-body">
-          <span class="collection-pill" style="background-color: ${corTema};">${nomeColecao}</span>
-          <h3 class="book-title">${livro.titulo}</h3>
-          <p class="book-synopsis">${livro.sinopse}</p>
-          <div class="book-actions">
-            <button class="btn btn-outline" onclick="openReader(${index})">Ler Amostra</button>
-            <a href="${livro.linkLivro}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Livro</a>
-          </div>
-        </div>
-      `;
-      return card;
-    }
-
-    // Catálogo
-    function renderCatalog(filtro = 'todos', btnElement = null) {
-      if (btnElement) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btnElement.classList.add('active');
-      }
-
-      const grid = document.getElementById('catalogGrid');
-      grid.innerHTML = '';
-
-      CONFIG_SITE.livros.forEach((livro, index) => {
-        if (filtro !== 'todos' && livro.categoria !== filtro) return;
-        grid.appendChild(createBookCard(livro, index));
-      });
-    }
-
-    // Busca
-    function runSearch() {
-      const term = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const grid = document.getElementById('searchGrid');
-      const countEl = document.getElementById('searchCount');
-      grid.innerHTML = '';
-
-      const matches = [];
-      CONFIG_SITE.livros.forEach((livro, index) => {
-        const nomeColecao = livro.categoria === 'educacao' ? 'santana educacao educação' : 'santana historias histórias';
-        const haystack = `${livro.titulo} ${livro.sinopse} ${livro.categoria} ${nomeColecao}`.toLowerCase();
-        if (!term || haystack.includes(term)) {
-          matches.push({ livro, index });
-        }
-      });
-
-      countEl.textContent = matches.length === 1
-        ? '1 livro encontrado.'
-        : `${matches.length} livros encontrados.`;
-
-      matches.forEach(item => grid.appendChild(createBookCard(item.livro, item.index)));
-    }
-
-    function setSearchTerm(val) {
-      document.getElementById('searchInput').value = val;
-      runSearch();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      runSearch();
-    }
-
-    // Login (localStorage)
-    const LOGIN_KEY = 'editora_santana_user';
-
-    function updateLoginUI() {
-      const saved = localStorage.getItem(LOGIN_KEY);
-      const formCard = document.getElementById('loginCardForm');
-      const loggedCard = document.getElementById('loginCardLogged');
-
-      if (saved) {
-        try {
-          const user = JSON.parse(saved);
-          document.getElementById('loggedUserName').textContent = user.nome;
-          document.getElementById('loggedUserEmail').textContent = user.email;
-          formCard.style.display = 'none';
-          loggedCard.style.display = 'block';
-          return;
-        } catch (e) {}
-      }
-      formCard.style.display = 'block';
-      loggedCard.style.display = 'none';
-    }
-
-    function handleLogin(event) {
-      event.preventDefault();
-      const nome = document.getElementById('loginNome').value.trim();
-      const email = document.getElementById('loginEmail').value.trim();
-      if (!nome || !email) return;
-
-      localStorage.setItem(LOGIN_KEY, JSON.stringify({ nome, email }));
-      document.getElementById('loginSenha').value = '';
-      updateLoginUI();
-    }
-
-    function handleLogout() {
-      localStorage.removeItem(LOGIN_KEY);
-      updateLoginUI();
-    }
-
-    // Contato
-    function handleContact(event) {
-      event.preventDefault();
-      document.getElementById('contactStatus').classList.add('show');
-      event.target.reset();
-    }
-
-    // Modal Leitor
-    function openReader(index) {
-      const livro = CONFIG_SITE.livros[index];
-      document.getElementById('modalCollection').textContent = livro.categoria === 'educacao' ? 'Santana Educação' : 'Santana Histórias';
-      document.getElementById('modalTitle').textContent = livro.titulo;
-      document.getElementById('modalBody').textContent = livro.amostraTexto;
-      document.getElementById('readerModal').classList.add('open');
-    }
-
-    function closeReader() {
-      document.getElementById('readerModal').classList.remove('open');
-    }
-
-    renderCatalog();
-    updateLoginUI();
-  </script>
-</body>
-</html>
+    .hero h1 { font-size: clamp(2.3rem,
