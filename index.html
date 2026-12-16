@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editora Santana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    // =========================================================================
+    //  PAINEL DE CONFIGURAÇÃO DA EDITORA SANTANA
+    //  Edite apenas o que está entre aspas ("") abaixo para mudar o site inteiro!
+    // =========================================================================
+    const CONFIG_SITE = {
+      // 1. IDENTIDADE E CONTATO
+      nomeEditora: "Editora Santana",
+      siglaLogo: "ES", // Aparece se você não colocar imagem de logo
+      imagemLogo: "",  // Ex: "./imagens/logo.png" (deixe "" para usar a sigla acima)
+      emailContato: "editorasantana.oficial@gmail.com",
+      instagram: "@editorasantanaofc", // Opcional (deixe "" se não quiser mostrar)
+
+      // 2. CORES DO SITE (Use códigos hexadecimais, ex: #1E3A5F)
+      corFundoPagina: "#FAF8F5",      // Creme claro (ou "#FFFFFF" para branco)
+      corTextoPrincipal: "#1C1917",   // Quase preto
+      corDestaque: "#B45309",         // Dourado / Terracota
+      corEducacao: "#1E3A5F",         // Azul-marinho para livros de Educação
+      corHistorias: "#881337",        // Bordô para livros de Histórias
+
+      // 3. TEXTOS DA PÁGINA INICIAL
+      etiquetaTopo: "Selo de Publicação Digital",
+      tituloPrincipal: "Histórias que ficam e conhecimento que transforma.",
+      subtituloPrincipal: "A Editora Santana publica livros digitais originais divididos entre narrativas literárias envolventes e guias práticos de educação.",
+
+      // 4. SEÇÃO "SOBRE A EDITORA"
+      tituloSobre: "Sobre a Editora Santana",
+      textoSobre1: "Nascida com o propósito de tornar a leitura digital acessível, clara e bem cuidada, a Editora Santana reúne obras autorais criadas para despertar a imaginação e facilitar o aprendizado.",
+      textoSobre2: "Cada e-book é pensado desde o projeto gráfico até a diagramação para oferecer uma leitura confortável em qualquer tela.",
+      descricaoEducacao: "Guias de estudo, métodos de organização, resumos didáticos e materiais práticos para estudantes.",
+      descricaoHistorias: "Contos, novelas e romances originais com foco em personagens marcantes, mistério e fantasia.",
+
+      // 5. SEUS LIVROS (Para adicionar mais, copie de { até }, e cole abaixo)
+      livros: [
+        {
+          titulo: "Matemática: A Luz da Ciência",
+          categoria: "educacao", // Use "educacao" ou "historias"
+          imagemCapa: "https://m.media-amazon.com/images/I/51i7MwxowaL._SY466_.jpg",        // Ex: "./imagens/capa1.jpg" (deixe "" para capa automática)
+          sinopse: "Matemática básica em pratica.",
+          linkLivro: "https://a.co/d/0i248EgI", // Cole o link da Amazon, Google Play ou Wattpad
+          amostraTexto: "Amostra disponível na Amazon"
+        },
+        {
+          titulo: "Menos Ansiedade, Mais Paz",
+          categoria: "educacao", // Use "educacao" ou "historias"
+          imagemCapa: "",         // Ex: "./imagens/capa2.jpg" (deixe "" para capa automática)
+          sinopse: "Estoicismo no cotidiano.",
+          linkLivro: "#catalogo", // Cole o link da Amazon, Google Play ou Wattpad
+          amostraTexto: "Prólogo — Ninguém na vila lembrava quem havia dado corda no relógio da praça pela última vez. Ele simplesmente funcionava, marcando os minutos com um estalo grave até aquela terça-feira fria."
+        }
+      ]
+    };
+    // =========================================================================
+    //  FIM DO PAINEL DE CONFIGURAÇÃO (Não precisa mexer daqui para baixo)
+    // =========================================================================
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    header {
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit; }
+    .monogram {
+      width: 40px; height: 40px;
+      background: var(--text-ink); color: #FFF;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700; font-size: 1.25rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 4px;
+    }
+    .brand-logo-img { height: 42px; width: auto; border-radius: 4px; object-fit: contain; }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; }
+
+    nav ul { display: flex; list-style: none; gap: 1.5rem; }
+    nav a { text-decoration: none; color: #57534E; font-size: 0.9rem; font-weight: 500; }
+    nav a:hover { color: var(--text-ink); }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.1; max-width: 760px; margin: 0 auto 1.25rem; }
+    .hero p { font-family: 'Lora', serif; font-size: 1.1rem; color: #57534E; max-width: 600px; margin: 0 auto 2rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.75rem 1.5rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent; transition: 0.2s;
+    }
+    .btn-primary { background: var(--text-ink); color: #FFF; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; border-color: rgba(0,0,0,0.18); color: var(--text-ink); }
+    .btn-outline:hover { border-color: var(--text-ink); background: #FFF; }
+
+    .catalog-section { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 1rem;
+    }
+    .section-header h2 { font-size: 2.2rem; }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.45rem 1rem; border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.15); background: #FFF;
+      color: #57534E; font-size: 0.85rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--text-ink); color: #FFF; border-color: var(--text-ink); }
+
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+    .book-card {
+      background: #FFF; border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .book-card:hover { transform: translateY(-4px); }
+
+    .book-cover {
+      height: 290px; padding: 1.75rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #FFF; position: relative;
+    }
+    .book-cover-img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .cover-badge { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+    .cover-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; font-weight: 700; }
+    .cover-imprint { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 0.5rem; }
+
+    .book-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .collection-pill {
+      display: inline-block; width: fit-content; font-size: 0.75rem; font-weight: 600;
+      padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.75rem; color: #FFF;
+    }
+    .book-title { font-size: 1.4rem; margin-bottom: 0.5rem; line-height: 1.25; }
+    .book-synopsis { font-size: 0.9rem; color: #57534E; margin-bottom: 1.5rem; flex: 1; }
+    .book-actions { display: flex; gap: 0.5rem; }
+    .book-actions .btn { flex: 1; padding: 0.6rem 0.75rem; font-size: 0.825rem; }
+
+    .about-section { background: #FFF; border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08); padding: 4.5rem 1.5rem; }
+    .about-container { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .about-container h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .about-container p { font-family: 'Lora', serif; color: #57534E; margin-bottom: 1rem; }
+    .lines-box { display: flex; flex-direction: column; gap: 1rem; }
+    .line-card { padding: 1.25rem; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; background: var(--bg-paper); }
+    .line-card h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+    .line-card p { font-family: 'Inter', sans-serif; font-size: 0.875rem; margin-bottom: 0; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .reader-modal {
+      background: var(--bg-paper); max-width: 650px; width: 100%; max-height: 85vh;
+      border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .reader-header {
+      background: #FFF; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.08);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .reader-content { padding: 2rem; overflow-y: auto; font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.8; white-space: pre-line; }
+
+    footer {
+      max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; color: #57534E;
+    }
+
+    @media (max-width: 768px) {
+      .about-container { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" id="brandContainer"></a>
+      <nav>
+        <ul>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#sobre">O Selo</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag" id="heroTag"></span>
+    <h1 id="heroTitle"></h1>
+    <p id="heroSub"></p>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+      <a href="#sobre" class="btn btn-outline">Conhecer as Coleções</a>
+    </div>
+  </section>
+
+  <section id="catalogo" class="catalog-section">
+    <div class="section-header">
+      <h2>Catálogo Digital</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="renderBooks('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="renderBooks('educacao', this)">Santana Educação</button>
+        <button class="filter-btn" onclick="renderBooks('historias', this)">Santana Histórias</button>
+      </div>
+    </div>
+    <div class="books-grid" id="booksGrid"></div>
+  </section>
+
+  <section id="sobre" class="about-section">
+    <div class="about-container">
+      <div>
+        <h2 id="aboutTitle"></h2>
+        <p id="aboutText1"></p>
+        <p id="aboutText2"></p>
+      </div>
+      <div class="lines-box">
+        <div class="line-card">
+          <h3 id="titleLineEdu">Coleção Santana Educação</h3>
+          <p id="descLineEdu"></p>
+        </div>
+        <div class="line-card">
+          <h3 id="titleLineFic">Coleção Santana Histórias</h3>
+          <p id="descLineFic"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div id="footerCopy"></div>
+    <div id="footerLinks"></div>
+  </footer>
+
+  <div class="modal-backdrop" id="readerModal" onclick="closeReader()">
+    <div class="reader-modal" onclick="event.stopPropagation()">
+      <div class="reader-header">
+        <div>
+          <span id="modalCollection" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #57534E;"></span>
+          <h3 id="modalTitle" style="font-size: 1.35rem;"></h3>
+        </div>
+        <button class="btn btn-outline" onclick="closeReader()" style="padding: 0.4rem 0.85rem;">Fechar</button>
+      </div>
+      <div class="reader-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Aplica as cores escolhidas no painel
+    document.documentElement.style.setProperty('--bg-paper', CONFIG_SITE.corFundoPagina);
+    document.documentElement.style.setProperty('--text-ink', CONFIG_SITE.corTextoPrincipal);
+    document.documentElement.style.setProperty('--accent-color', CONFIG_SITE.corDestaque);
+
+    // Preenche textos e logo automaticamente
+    document.title = CONFIG_SITE.nomeEditora;
+    const brandContainer = document.getElementById('brandContainer');
+    brandContainer.innerHTML = CONFIG_SITE.imagemLogo
+      ? `<img src="${CONFIG_SITE.imagemLogo}" alt="${CONFIG_SITE.nomeEditora}" class="brand-logo-img"><span class="brand-name">${CONFIG_SITE.nomeEditora}</span>`
+      : `<div class="monogram">${CONFIG_SITE.siglaLogo}</div><span class="brand-name">${CONFIG_SITE.nomeEditora}</span>`;
+
+    document.getElementById('heroTag').textContent = CONFIG_SITE.etiquetaTopo;
+    document.getElementById('heroTitle').textContent = CONFIG_SITE.tituloPrincipal;
+    document.getElementById('heroSub').textContent = CONFIG_SITE.subtituloPrincipal;
+
+    document.getElementById('aboutTitle').textContent = CONFIG_SITE.tituloSobre;
+    document.getElementById('aboutText1').textContent = CONFIG_SITE.textoSobre1;
+    document.getElementById('aboutText2').textContent = CONFIG_SITE.textoSobre2;
+    document.getElementById('titleLineEdu').style.color = CONFIG_SITE.corEducacao;
+    document.getElementById('titleLineFic').style.color = CONFIG_SITE.corHistorias;
+    document.getElementById('descLineEdu').textContent = CONFIG_SITE.descricaoEducacao;
+    document.getElementById('descLineFic').textContent = CONFIG_SITE.descricaoHistorias;
+
+    document.getElementById('footerCopy').innerHTML = `<strong>${CONFIG_SITE.nomeEditora}</strong> — Todos os direitos reservados © ${new Date().getFullYear()}`;
+    document.getElementById('footerLinks').innerHTML = `Contato: <a href="mailto:${CONFIG_SITE.emailContato}" style="color:inherit;">${CONFIG_SITE.emailContato}</a>` +
+      (CONFIG_SITE.instagram ? ` • Instagram: ${CONFIG_SITE.instagram}` : '');
+
+    function renderBooks(filtro = 'todos', btnElement = null) {
+      if (btnElement) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+      }
+
+      const grid = document.getElementById('booksGrid');
+      grid.innerHTML = '';
+
+      CONFIG_SITE.livros.forEach((livro, index) => {
+        if (filtro !== 'todos' && livro.categoria !== filtro) return;
+
+        const isEdu = livro.categoria === 'educacao';
+        const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
+        const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
+
+        const capaHtml = livro.imagemCapa
+          ? `<img src="${livro.imagemCapa}" alt="${livro.titulo}" class="book-cover-img">`
+          : `<div class="book-cover" style="background-color: ${corTema};">
+               <span class="cover-badge">${nomeColecao}</span>
+               <div class="cover-title">${livro.titulo}</div>
+               <div class="cover-imprint">${CONFIG_SITE.nomeEditora}</div>
+             </div>`;
+
+        const card = document.createElement('article');
+        card.className = 'book-card';
+        card.innerHTML = `
+          ${capaHtml}
+          <div class="book-body">
+            <span class="collection-pill" style="background-color: ${corTema};">${nomeColecao}</span>
+            <h3 class="book-title">${livro.titulo}</h3>
+            <p class="book-synopsis">${livro.sinopse}</p>
+            <div class="book-actions">
+              <button class="btn btn-outline" onclick="openReader(${index})">Ler Amostra</button>
+              <a href="${livro.linkLivro}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Livro</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openReader(index) {
+      const livro = CONFIG_SITE.livros[index];
+      document.getElementById('modalCollection').textContent = livro.categoria === 'educacao' ? 'Santana Educação' : 'Santana Histórias';
+      document.getElementById('modalTitle').textContent = livro.titulo;
+      document.getElementById('modalBody').textContent = livro.amostraTexto;
+      document.getElementById('readerModal').classList.add('open');
+    }
+
+    function closeReader() {
+      document.getElementById('readerModal').classList.remove('open');
+    }
+
+    renderBooks();
+  </script>
+</body>
+</html>
