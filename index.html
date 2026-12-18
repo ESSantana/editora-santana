@@ -34,22 +34,36 @@
       tituloPrincipal: "Histórias que ficam e conhecimento que transforma.",
       subtituloPrincipal: "A Editora Santana publica livros digitais originais divididos entre narrativas literárias envolventes e guias práticos de educação.",
 
-      // 4. SEÇÃO "SOBRE A EDITORA"
+      // 4. BANNER DE LANÇAMENTO (Mude ativo para false se quiser esconder)
+      bannerLancamento: {
+        ativo: true,
+        etiqueta: "Lançamento",
+        titulo: "Matemática: A Luz da Ciência — Caderno de Questões",
+        descricao: "Pratique os exercícios essenciais direto no papel e fixe o conteúdo com mais segurança.",
+        textoBotao: "Conferir na Amazon",
+        linkBotao: "https://a.co/d/0c6ORUv4"
+      },
+
+      // 5. SEÇÃO "SOBRE A EDITORA"
       tituloSobre: "Sobre a Editora Santana",
       textoSobre1: "Nascida com o propósito de tornar a leitura digital acessível, clara e bem cuidada, a Editora Santana reúne obras autorais criadas para despertar a imaginação e facilitar o aprendizado.",
       textoSobre2: "Cada e-book é pensado desde o projeto gráfico até a diagramação para oferecer uma leitura confortável em qualquer tela.",
       descricaoEducacao: "Guias de estudo, métodos de organização, resumos didáticos e materiais práticos para estudantes.",
       descricaoHistorias: "Contos, novelas e romances originais com foco em personagens marcantes, mistério e fantasia.",
 
-      // 5. SEUS LIVROS (Para adicionar mais, copie de { até }, e cole abaixo)
+      // 6. SEUS LIVROS (Para adicionar mais, copie de { até }, e cole abaixo)
+      // avaliacao: número de 0 a 5 (aceita 4.5). Deixe null ou "" para esconder as estrelas.
+      // totalAvaliacoes: opcional (ex: "12"). Deixe "" se não quiser mostrar o número.
       livros: [
         {
           titulo: "Matemática: A Luz da Ciência",
           categoria: "educacao",
           imagemCapa: "https://m.media-amazon.com/images/I/51i7MwxowaL._SY466_.jpg",
-          sinopse: "Matemática básica em pratica.",
+          sinopse: "Matemática básica em prática.",
           linkLivro: "https://a.co/d/0i248EgI",
-          amostraTexto: "Amostra disponível na Amazon"
+          amostraTexto: "Amostra disponível na Amazon.",
+          avaliacao: 5,
+          totalAvaliacoes: ""
         },
         {
           titulo: "Menos Ansiedade, Mais Paz",
@@ -57,7 +71,9 @@
           imagemCapa: "./Capa Livro 02.jpg",
           sinopse: "Estoicismo no cotidiano.",
           linkLivro: "#catalogo",
-          amostraTexto: "Amostra ainda não disponível..."
+          amostraTexto: "Amostra ainda não disponível...",
+          avaliacao: null,
+          totalAvaliacoes: ""
         },
         {
           titulo: "Matemática: A Luz da Ciência Caderno de Questões",
@@ -65,7 +81,9 @@
           imagemCapa: "WhatsApp Image 2026-12-16 at 18.18.47.jpeg", // Suba este arquivo no repositório do GitHub na mesma pasta do index.html
           sinopse: "Matemática básica no papel.",
           linkLivro: "https://a.co/d/0c6ORUv4",
-          amostraTexto: "Amostra disponível na Amazon"
+          amostraTexto: "Amostra disponível na Amazon.",
+          avaliacao: 5,
+          totalAvaliacoes: ""
         }
       ]
     };
@@ -76,6 +94,16 @@
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-paper: #FAF8F5;
+      --text-ink: #1C1917;
+      --accent-color: #B45309;
+      --muted-ink: #57534E;
+      --border-soft: rgba(28, 25, 23, 0.09);
+      --card-shadow: 0 10px 28px -18px rgba(28, 25, 23, 0.25);
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-paper);
@@ -84,20 +112,23 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
+
     h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
 
     header {
-      background: #FFFFFF;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
       position: sticky;
       top: 0;
       z-index: 50;
     }
     .nav-container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -117,29 +148,26 @@
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700; font-size: 1.25rem;
       display: flex; align-items: center; justify-content: center;
-      border-radius: 4px;
+      border-radius: 6px;
     }
-    .brand-logo-img { height: 42px; width: auto; border-radius: 4px; object-fit: contain; }
-    .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; }
+    .brand-logo-img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; }
 
-    .tabs-nav { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tabs-nav { display: flex; gap: 0.35rem; flex-wrap: wrap; }
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: #57534E;
+      color: var(--muted-ink);
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
       font-weight: 500;
-      padding: 0.5rem 0.95rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: background-color 0.2s, color 0.2s;
     }
-    .tab-btn:hover { color: var(--text-ink); background: rgba(0,0,0,0.04); }
-    .tab-btn.active {
-      background: var(--text-ink);
-      color: #FFFFFF;
-    }
+    .tab-btn:hover { color: var(--text-ink); background: rgba(0,0,0,0.045); }
+    .tab-btn.active { background: var(--text-ink); color: #FFFFFF; }
 
     .insta-btn {
       display: inline-flex;
@@ -153,21 +181,14 @@
       color: var(--text-ink);
       background: #FFF;
       border: 1px solid rgba(0,0,0,0.16);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .insta-btn:hover {
       transform: translateY(-1px);
       border-color: var(--accent-color);
       box-shadow: 0 6px 14px -8px rgba(0,0,0,0.25);
     }
-    .insta-btn:active {
-      transform: translateY(0);
-    }
-    .insta-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
+    .insta-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .insta-btn-wide {
       width: 100%;
       justify-content: center;
@@ -177,26 +198,87 @@
     }
 
     main { flex: 1; }
-    .tab-panel { display: none; }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
     .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .hero {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 4rem 1.5rem 3rem;
+      padding: 4rem 1.5rem 2.5rem;
       text-align: center;
     }
     .hero-tag {
       display: inline-block;
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       font-weight: 600;
       color: var(--accent-color);
       margin-bottom: 1rem;
+      padding: 0.28rem 0.8rem;
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      border-radius: 999px;
+      background: rgba(180, 83, 9, 0.05);
     }
-    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.1; max-width: 760px; margin: 0 auto 1.2rem; }
-    .hero p { font-family: 'Lora', serif; font-size: 1.08rem; color: #57534E; max-width: 600px; margin: 0 auto 2rem; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.7rem); line-height: 1.08; max-width: 780px; margin: 0 auto 1.25rem; letter-spacing: -0.015em; }
+    .hero p { font-family: 'Lora', serif; font-size: 1.08rem; color: var(--muted-ink); max-width: 620px; margin: 0 auto 2rem; }
+
+    /* BANNER DE LANÇAMENTO */
+    .launch-banner-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem 1.5rem;
+    }
+    .launch-banner {
+      background: linear-gradient(135deg, #1C1917 0%, #292524 100%);
+      color: #FAF8F5;
+      border-radius: 12px;
+      padding: 1.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      box-shadow: 0 14px 32px -18px rgba(28, 25, 23, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .launch-banner-text { max-width: 680px; }
+    .launch-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: var(--accent-color);
+      color: #FFF;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+    .launch-banner h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+      color: #FFF;
+    }
+    .launch-banner p {
+      font-size: 0.94rem;
+      color: rgba(250, 248, 245, 0.82);
+    }
+    .btn-launch {
+      background: #FAF8F5;
+      color: #1C1917;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-launch:hover {
+      background: #FFF;
+      transform: translateY(-1px);
+    }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -205,117 +287,168 @@
       cursor: pointer; border: 1px solid transparent; transition: 0.2s;
     }
     .btn-primary { background: var(--text-ink); color: #FFF; }
-    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
     .btn-outline { background: transparent; border-color: rgba(0,0,0,0.18); color: var(--text-ink); }
     .btn-outline:hover { border-color: var(--text-ink); background: #FFF; }
+    .btn-disabled { background: #E7E5E4; color: #78716C; cursor: not-allowed; pointer-events: none; }
 
-    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4.5rem; }
+    .section-wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem 4.5rem; }
     .section-header {
       display: flex; justify-content: space-between; align-items: flex-end;
       flex-wrap: wrap; gap: 1rem; margin-bottom: 2.2rem;
-      border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-soft); padding-bottom: 0.9rem;
     }
-    .section-header h2 { font-size: 2.2rem; }
+    .section-header h2 { font-size: 2.25rem; }
     .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .filter-btn {
       padding: 0.45rem 1rem; border-radius: 999px;
       border: 1px solid rgba(0,0,0,0.15); background: #FFF;
-      color: #57534E; font-size: 0.85rem; cursor: pointer;
+      color: var(--muted-ink); font-size: 0.85rem; cursor: pointer;
+      transition: 0.18s;
     }
+    .filter-btn:hover { border-color: var(--text-ink); color: var(--text-ink); }
     .filter-btn.active { background: var(--text-ink); color: #FFF; border-color: var(--text-ink); }
 
-    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2rem; }
     .book-card {
-      background: #FFF; border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.2s;
+      background: #FFF; border: 1px solid var(--border-soft);
+      border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .book-card:hover { transform: translateY(-4px); }
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px -20px rgba(28, 25, 23, 0.35);
+    }
 
+    .book-cover-frame {
+      height: 310px;
+      padding: 1.2rem;
+      background: #F3EFE9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .book-cover-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 10px 22px -10px rgba(0,0,0,0.35);
+      display: block;
+    }
     .book-cover {
-      height: 290px; padding: 1.75rem;
+      height: 310px; padding: 1.75rem;
       display: flex; flex-direction: column; justify-content: space-between;
       color: #FFF;
     }
-    .book-cover-img { width: 100%; height: 290px; object-fit: cover; display: block; }
     .cover-badge { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
     .cover-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; font-weight: 700; }
     .cover-imprint { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 0.5rem; }
 
-    .book-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .book-body { padding: 1.4rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
     .collection-pill {
-      display: inline-block; width: fit-content; font-size: 0.75rem; font-weight: 600;
-      padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.75rem; color: #FFF;
+      display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.03em; text-transform: uppercase;
+      padding: 0.22rem 0.65rem; border-radius: 4px; margin-bottom: 0.65rem; color: #FFF;
     }
-    .book-title { font-size: 1.4rem; margin-bottom: 0.5rem; line-height: 1.25; }
-    .book-synopsis { font-size: 0.9rem; color: #57534E; margin-bottom: 1.5rem; flex: 1; }
-    .book-actions { display: flex; gap: 0.5rem; }
-    .book-actions .btn { flex: 1; padding: 0.6rem 0.75rem; font-size: 0.825rem; }
+    .book-title { font-size: 1.42rem; margin-bottom: 0.35rem; line-height: 1.22; }
+
+    /* ESTRELAS DE AVALIAÇÃO */
+    .book-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--muted-ink);
+    }
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.12rem;
+      color: #D97706;
+      font-size: 0.98rem;
+      line-height: 1;
+    }
+    .star-empty { color: #D6D3D1; }
+
+    .book-synopsis { font-size: 0.9rem; color: var(--muted-ink); margin-bottom: 1.4rem; flex: 1; }
+    .book-actions { display: flex; gap: 0.55rem; }
+    .book-actions .btn { flex: 1; padding: 0.62rem 0.75rem; font-size: 0.825rem; }
 
     .about-box {
-      background: #FFF; border-top: 1px solid rgba(0,0,0,0.08);
+      background: #FFF; border-top: 1px solid var(--border-soft);
       padding: 4rem 1.5rem;
     }
-    .about-container { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .about-container h2 { font-size: 2.1rem; margin-bottom: 1rem; }
-    .about-container p { font-family: 'Lora', serif; color: #57534E; margin-bottom: 1rem; }
+    .about-container { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+    .about-container h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+    .about-container p { font-family: 'Lora', serif; color: var(--muted-ink); margin-bottom: 1rem; }
     .lines-box { display: flex; flex-direction: column; gap: 1rem; }
-    .line-card { padding: 1.2rem; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; background: var(--bg-paper); }
-    .line-card h3 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .line-card { padding: 1.25rem; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--bg-paper); }
+    .line-card h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
     .line-card p { font-family: 'Inter', sans-serif; font-size: 0.875rem; margin-bottom: 0; }
 
     .form-card {
       max-width: 520px;
       margin: 2rem auto;
       background: #FFF;
-      border: 1px solid rgba(0,0,0,0.09);
+      border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 2rem;
+      padding: 2.2rem;
+      box-shadow: var(--card-shadow);
     }
-    .form-card h2 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .form-card .sub { color: #57534E; font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .form-card h2 { font-size: 2rem; margin-bottom: 0.45rem; }
+    .form-card .sub { color: var(--muted-ink); font-size: 0.92rem; margin-bottom: 1.5rem; }
     .form-group { margin-bottom: 1.1rem; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
     .form-group input,
     .form-group textarea {
       width: 100%;
-      padding: 0.7rem 0.85rem;
+      padding: 0.72rem 0.9rem;
       border: 1px solid rgba(0,0,0,0.18);
       border-radius: 6px;
       font-family: 'Inter', sans-serif;
       font-size: 0.92rem;
       background: var(--bg-paper);
       color: var(--text-ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
     }
     .form-group textarea { min-height: 120px; resize: vertical; }
     .status-msg {
       margin-top: 1rem;
-      padding: 0.75rem 1rem;
+      padding: 0.85rem 1rem;
       border-radius: 6px;
       background: #ECFDF5;
       color: #065F46;
       font-size: 0.88rem;
       display: none;
+      border: 1px solid #A7F3D0;
     }
     .status-msg.show { display: block; }
 
-    .search-box {
-      display: flex;
-      gap: 0.6rem;
-      margin-bottom: 1.2rem;
-      flex-wrap: wrap;
-    }
+    .search-box { display: flex; gap: 0.6rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
     .search-input {
       flex: 1;
       min-width: 220px;
-      padding: 0.75rem 1rem;
+      padding: 0.78rem 1rem;
       border: 1px solid rgba(0,0,0,0.18);
       border-radius: 8px;
       font-size: 0.95rem;
       background: #FFF;
       color: var(--text-ink);
     }
-    .quick-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: center; font-size: 0.85rem; color: #57534E; }
+    .quick-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: center; font-size: 0.85rem; color: var(--muted-ink); }
     .tag-chip {
       background: #FFF;
       border: 1px solid rgba(0,0,0,0.14);
@@ -323,33 +456,47 @@
       border-radius: 999px;
       font-size: 0.8rem;
       cursor: pointer;
+      transition: 0.15s;
     }
-    .tag-chip:hover { border-color: var(--text-ink); }
+    .tag-chip:hover { border-color: var(--text-ink); background: var(--text-ink); color: #FFF; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: #FFF;
+      border: 1px dashed rgba(0,0,0,0.18);
+      border-radius: 10px;
+      color: var(--muted-ink);
+    }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62);
       display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .reader-modal {
       background: var(--bg-paper); max-width: 650px; width: 100%; max-height: 85vh;
       border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.35);
     }
     .reader-header {
-      background: #FFF; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.08);
-      display: flex; justify-content: space-between; align-items: center;
+      background: #FFF; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-soft);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     }
     .reader-content { padding: 2rem; overflow-y: auto; font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.8; white-space: pre-line; }
 
     footer {
-      max-width: 1100px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem;
+      max-width: 1120px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem;
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; color: #57534E;
-      border-top: 1px solid rgba(0,0,0,0.08);
+      flex-wrap: wrap; gap: 1rem; font-size: 0.875rem; color: var(--muted-ink);
+      border-top: 1px solid var(--border-soft);
     }
 
     @media (max-width: 768px) {
       .about-container { grid-template-columns: 1fr; gap: 2rem; }
+      .hero { padding: 3rem 1.25rem 2rem; }
+      .launch-banner { padding: 1.4rem; }
     }
   </style>
 </head>
@@ -381,6 +528,9 @@
           <button class="btn btn-outline" onclick="switchTab('busca')">Buscar no Catálogo</button>
         </div>
       </div>
+
+      <!-- BANNER DE LANÇAMENTO -->
+      <div class="launch-banner-wrap" id="launchBannerWrap" style="display:none;"></div>
 
       <div id="catalogoGridSection" class="section-wrap">
         <div class="section-header">
@@ -471,7 +621,7 @@
           </form>
           <div id="contactInstaWrap"></div>
           <div class="status-msg" id="contactStatus">
-            Mensagem registrada na tela! Para envio direto por e-mail, você também pode escrever para o endereço oficial da editora no rodapé.
+            Mensagem pronta! <a id="mailtoFallbackLink" href="#" style="color:#065F46; font-weight:600;">Clique aqui para abrir no seu aplicativo de e-mail</a> e enviar para a editora.
           </div>
         </div>
       </div>
@@ -567,6 +717,29 @@
     document.getElementById('heroTitle').textContent = CONFIG_SITE.tituloPrincipal;
     document.getElementById('heroSub').textContent = CONFIG_SITE.subtituloPrincipal;
 
+    // Renderizar Banner de Lançamento
+    const bannerCfg = CONFIG_SITE.bannerLancamento;
+    const bannerWrap = document.getElementById('launchBannerWrap');
+    if (bannerCfg && bannerCfg.ativo) {
+      bannerWrap.style.display = 'block';
+      const isExternal = bannerCfg.linkBotao && bannerCfg.linkBotao.startsWith('http');
+      const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+      const btnHtml = bannerCfg.textoBotao
+        ? `<a href="${bannerCfg.linkBotao || '#catalogoGridSection'}" ${targetAttr} class="btn btn-launch">${bannerCfg.textoBotao}</a>`
+        : '';
+
+      bannerWrap.innerHTML = `
+        <div class="launch-banner">
+          <div class="launch-banner-text">
+            ${bannerCfg.etiqueta ? `<span class="launch-badge">${bannerCfg.etiqueta}</span>` : ''}
+            <h2>${bannerCfg.titulo}</h2>
+            <p>${bannerCfg.descricao}</p>
+          </div>
+          ${btnHtml}
+        </div>
+      `;
+    }
+
     document.getElementById('aboutTitle').textContent = CONFIG_SITE.tituloSobre;
     document.getElementById('aboutText1').textContent = CONFIG_SITE.textoSobre1;
     document.getElementById('aboutText2').textContent = CONFIG_SITE.textoSobre2;
@@ -587,6 +760,27 @@
     document.getElementById('footerLinks').innerHTML =
       `Contato: <a href="mailto:${CONFIG_SITE.emailContato}" style="color:inherit;">${CONFIG_SITE.emailContato}</a>${instaFooterLink}`;
 
+    function renderStars(avaliacao, totalAvaliacoes) {
+      if (avaliacao === null || avaliacao === undefined || avaliacao === '') return '';
+      const nota = Math.max(0, Math.min(5, Number(avaliacao)));
+      if (Number.isNaN(nota)) return '';
+
+      const cheias = Math.round(nota);
+      let starsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        starsHtml += i <= cheias ? '<span>★</span>' : '<span class="star-empty">★</span>';
+      }
+      const notaTexto = nota.toFixed(1).replace('.', ',');
+      const totalTexto = totalAvaliacoes ? ` (${totalAvaliacoes})` : '';
+
+      return `
+        <div class="book-rating" aria-label="Avaliação ${notaTexto} de 5 estrelas">
+          <span class="stars-row" aria-hidden="true">${starsHtml}</span>
+          <span>${notaTexto}${totalTexto}</span>
+        </div>
+      `;
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -606,14 +800,21 @@
       const isEdu = livro.categoria === 'educacao';
       const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
       const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
+      const hasExternalLink = livro.linkLivro && livro.linkLivro !== '#catalogo';
 
       const capaHtml = livro.imagemCapa
-        ? `<img src="${livro.imagemCapa}" alt="${livro.titulo}" class="book-cover-img">`
+        ? `<div class="book-cover-frame">
+             <img src="${livro.imagemCapa}" alt="Capa do livro ${livro.titulo}" class="book-cover-img" loading="lazy">
+           </div>`
         : `<div class="book-cover" style="background-color: ${corTema};">
              <span class="cover-badge">${nomeColecao}</span>
              <div class="cover-title">${livro.titulo}</div>
              <div class="cover-imprint">${CONFIG_SITE.nomeEditora}</div>
            </div>`;
+
+      const actionBtnHtml = hasExternalLink
+        ? `<a href="${livro.linkLivro}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acessar Livro</a>`
+        : `<span class="btn btn-disabled">Em breve</span>`;
 
       const card = document.createElement('article');
       card.className = 'book-card';
@@ -622,10 +823,11 @@
         <div class="book-body">
           <span class="collection-pill" style="background-color: ${corTema};">${nomeColecao}</span>
           <h3 class="book-title">${livro.titulo}</h3>
+          ${renderStars(livro.avaliacao, livro.totalAvaliacoes)}
           <p class="book-synopsis">${livro.sinopse}</p>
           <div class="book-actions">
             <button class="btn btn-outline" onclick="openReader(${index})">Ler Amostra</button>
-            <a href="${livro.linkLivro || '#catalogo'}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Livro</a>
+            ${actionBtnHtml}
           </div>
         </div>
       `;
@@ -641,10 +843,16 @@
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
 
+      let count = 0;
       CONFIG_SITE.livros.forEach((livro, index) => {
         if (filtro !== 'todos' && livro.categoria !== filtro) return;
         grid.appendChild(createBookCard(livro, index));
+        count++;
       });
+
+      if (count === 0) {
+        grid.innerHTML = `<div class="empty-state">Nenhum livro nesta coleção ainda. Em breve novidades!</div>`;
+      }
     }
 
     function runSearch() {
@@ -665,6 +873,11 @@
       countEl.textContent = matches.length === 1
         ? '1 livro encontrado.'
         : `${matches.length} livros encontrados.`;
+
+      if (matches.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nenhum livro encontrado para "${term}". Tente outra palavra-chave.</div>`;
+        return;
+      }
 
       matches.forEach(item => grid.appendChild(createBookCard(item.livro, item.index)));
     }
@@ -718,6 +931,14 @@
 
     function handleContact(event) {
       event.preventDefault();
+      const nome = document.getElementById('contatoNome').value.trim();
+      const email = document.getElementById('contatoEmail').value.trim();
+      const msg = document.getElementById('contatoMensagem').value.trim();
+
+      const subject = encodeURIComponent(`Contato pelo site - ${nome}`);
+      const body = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\n\nMensagem:\n${msg}`);
+      document.getElementById('mailtoFallbackLink').href = `mailto:${CONFIG_SITE.emailContato}?subject=${subject}&body=${body}`;
+
       document.getElementById('contactStatus').classList.add('show');
       event.target.reset();
     }
@@ -728,11 +949,17 @@
       document.getElementById('modalTitle').textContent = livro.titulo;
       document.getElementById('modalBody').textContent = livro.amostraTexto;
       document.getElementById('readerModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeReader() {
       document.getElementById('readerModal').classList.remove('open');
+      document.body.style.overflow = '';
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeReader();
+    });
 
     renderCatalog();
     updateLoginUI();
