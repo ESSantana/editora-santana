@@ -323,10 +323,43 @@
       border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: var(--card-shadow);
       transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
     }
     .book-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 18px 34px -20px rgba(28, 25, 23, 0.35);
+    }
+
+    /* BOTÃO DE FAVORITAR */
+    .fav-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0,0,0,0.12);
+      color: #78716C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .fav-btn:hover {
+      transform: scale(1.08);
+      color: #BE123C;
+      border-color: rgba(190, 18, 60, 0.35);
+    }
+    .fav-btn.is-fav {
+      color: #BE123C;
+      background: #FFF1F2;
+      border-color: rgba(190, 18, 60, 0.4);
     }
 
     .book-cover-frame {
@@ -388,6 +421,33 @@
     .book-actions { display: flex; gap: 0.55rem; }
     .book-actions .btn { flex: 1; padding: 0.62rem 0.75rem; font-size: 0.825rem; }
 
+    /* FAVORITOS NA ABA LOGIN */
+    .favorites-panel {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .favorites-panel h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .favorites-empty {
+      font-size: 0.9rem;
+      color: var(--muted-ink);
+      background: var(--bg-paper);
+      border: 1px dashed rgba(0,0,0,0.16);
+      border-radius: 8px;
+      padding: 1.2rem;
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+    .favorites-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
     .about-box {
       background: #FFF; border-top: 1px solid var(--border-soft);
       padding: 4rem 1.5rem;
@@ -408,6 +468,9 @@
       border-radius: 10px;
       padding: 2.2rem;
       box-shadow: var(--card-shadow);
+    }
+    .form-card-wide {
+      max-width: 960px;
     }
     .form-card h2 { font-size: 2rem; margin-bottom: 0.45rem; }
     .form-card .sub { color: var(--muted-ink); font-size: 0.92rem; margin-bottom: 1.5rem; }
@@ -566,7 +629,7 @@
       <div class="section-wrap">
         <div class="form-card" id="loginCardForm">
           <h2>Login</h2>
-          <p class="sub">Acesse sua conta de leitor ou membro da Editora Santana.</p>
+          <p class="sub">Acesse sua conta de leitor ou membro da Editora Santana para salvar seus livros favoritos.</p>
           <form onsubmit="handleLogin(event)">
             <div class="form-group">
               <label for="loginNome">Nome</label>
@@ -584,13 +647,18 @@
           </form>
         </div>
 
-        <div class="form-card" id="loginCardLogged" style="display:none;">
+        <div class="form-card form-card-wide" id="loginCardLogged" style="display:none;">
           <h2>Olá, <span id="loggedUserName"></span>!</h2>
           <p class="sub">Sessão ativa no navegador (<span id="loggedUserEmail"></span>).</p>
-          <p style="font-size:0.9rem; color:#57534E; margin-bottom:1.5rem;">Você está conectado à área de leitores da Editora Santana.</p>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="switchTab('catalogo')">Ir para o Catálogo</button>
             <button class="btn btn-outline" onclick="handleLogout()">Sair</button>
+          </div>
+
+          <div class="favorites-panel">
+            <h3>Seus Livros Favoritos (<span id="favCount">0</span>)</h3>
+            <p style="font-size:0.88rem; color:var(--muted-ink);">Os títulos favoritados ficam salvos neste navegador.</p>
+            <div id="favoritesContainer"></div>
           </div>
         </div>
       </div>
@@ -685,6 +753,77 @@
         <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
       </svg>
     `;
+
+    const LOGIN_KEY = 'editora_santana_user';
+    const FAVORITES_KEY = 'editora_santana_favorites';
+    let currentCatalogFilter = 'todos';
+
+    function getFavorites() {
+      try {
+        const raw = localStorage.getItem(FAVORITES_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(list));
+    }
+
+    function isBookFavorite(titulo) {
+      return getFavorites().includes(titulo);
+    }
+
+    function toggleFavorite(index, event) {
+      if (event) event.stopPropagation();
+      const livro = CONFIG_SITE.livros[index];
+      if (!livro) return;
+
+      const favs = getFavorites();
+      const pos = favs.indexOf(livro.titulo);
+      if (pos >= 0) {
+        favs.splice(pos, 1);
+      } else {
+        favs.push(livro.titulo);
+      }
+      saveFavorites(favs);
+
+      renderCatalog(currentCatalogFilter);
+      if (document.getElementById('tab-busca').classList.contains('active')) {
+        runSearch();
+      }
+      renderFavoritesList();
+    }
+
+    function renderFavoritesList() {
+      const container = document.getElementById('favoritesContainer');
+      const countEl = document.getElementById('favCount');
+      if (!container || !countEl) return;
+
+      const favTitles = getFavorites();
+      const matches = [];
+      CONFIG_SITE.livros.forEach((livro, index) => {
+        if (favTitles.includes(livro.titulo)) {
+          matches.push({ livro, index });
+        }
+      });
+
+      countEl.textContent = matches.length;
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="favorites-empty">Você ainda não favoritou nenhum livro. Clique no coração ♡ em qualquer obra do catálogo para salvá-la aqui.</div>`;
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'favorites-grid';
+      matches.forEach(item => grid.appendChild(createBookCard(item.livro, item.index)));
+
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
 
     document.documentElement.style.setProperty('--bg-paper', CONFIG_SITE.corFundoPagina);
     document.documentElement.style.setProperty('--text-ink', CONFIG_SITE.corTextoPrincipal);
@@ -790,6 +929,8 @@
 
       if (tabName === 'busca') {
         runSearch();
+      } else if (tabName === 'login') {
+        updateLoginUI();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -799,6 +940,7 @@
       const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
       const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
       const autorTexto = livro.autor ? `<p class="book-author">${livro.autor}</p>` : '';
+      const favAtivo = isBookFavorite(livro.titulo);
 
       const linkLimpo = (livro.linkLivro || '').trim();
       const temLinkValido =
@@ -822,6 +964,13 @@
       const card = document.createElement('article');
       card.className = 'book-card';
       card.innerHTML = `
+        <button
+          type="button"
+          class="fav-btn ${favAtivo ? 'is-fav' : ''}"
+          onclick="toggleFavorite(${index}, event)"
+          aria-label="${favAtivo ? 'Remover dos favoritos' : 'Salvar nos favoritos'}"
+          title="${favAtivo ? 'Remover dos favoritos' : 'Salvar nos favoritos'}"
+        >${favAtivo ? '♥' : '♡'}</button>
         ${capaHtml}
         <div class="book-body">
           <span class="collection-pill" style="background-color: ${corTema};">${nomeColecao}</span>
@@ -839,6 +988,7 @@
     }
 
     function renderCatalog(filtro = 'todos', btnElement = null) {
+      currentCatalogFilter = filtro;
       if (btnElement) {
         document.querySelectorAll('#catalogoGridSection .filter-btn').forEach(b => b.classList.remove('active'));
         btnElement.classList.add('active');
@@ -885,8 +1035,6 @@
       runSearch();
     }
 
-    const LOGIN_KEY = 'editora_santana_user';
-
     function updateLoginUI() {
       const saved = localStorage.getItem(LOGIN_KEY);
       const formCard = document.getElementById('loginCardForm');
@@ -899,6 +1047,7 @@
           document.getElementById('loggedUserEmail').textContent = user.email;
           formCard.style.display = 'none';
           loggedCard.style.display = 'block';
+          renderFavoritesList();
           return;
         } catch (e) {}
       }
