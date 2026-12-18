@@ -70,7 +70,7 @@
           titulo: "Matemática: A Luz da Ciência Caderno de Questões",
           autor: "Helder Santana",
           categoria: "educacao",
-          imagemCapa: "WhatsApp Image 2026-12-16 at 18.18.47.jpeg", // Suba este arquivo no repositório do GitHub na mesma pasta do index.html
+          imagemCapa: "WhatsApp Image 2026-12-16 at 18.18.47.jpeg",
           sinopse: "Matemática básica no papel.",
           linkLivro: "https://a.co/d/0c6ORUv4",
           amostraTexto: "Amostra disponível na Amazon.",
@@ -83,7 +83,7 @@
           categoria: "educacao",
           imagemCapa: "./Capa Livro 02.jpg",
           sinopse: "Estoicismo no cotidiano.",
-          linkLivro: "",
+          linkLivro: "#catalogo",
           amostraTexto: "Amostra ainda não disponível...",
           avaliacao: null,
           totalAvaliacoes: ""
@@ -230,7 +230,6 @@
     .hero h1 { font-size: clamp(2.4rem, 5vw, 3.7rem); line-height: 1.08; max-width: 780px; margin: 0 auto 1.25rem; letter-spacing: -0.015em; }
     .hero p { font-family: 'Lora', serif; font-size: 1.08rem; color: var(--muted-ink); max-width: 620px; margin: 0 auto 2rem; }
 
-    /* BANNER DE LANÇAMENTO */
     .launch-banner-wrap {
       max-width: 1120px;
       margin: 0 auto;
@@ -293,6 +292,13 @@
     .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
     .btn-outline { background: transparent; border-color: rgba(0,0,0,0.18); color: var(--text-ink); }
     .btn-outline:hover { border-color: var(--text-ink); background: #FFF; }
+    .btn-disabled {
+      background: #E7E5E4;
+      color: #78716C;
+      border-color: rgba(0,0,0,0.08);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
 
     .section-wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem 4.5rem; }
     .section-header {
@@ -360,7 +366,6 @@
     .book-title { font-size: 1.42rem; margin-bottom: 0.2rem; line-height: 1.22; }
     .book-author { font-size: 0.88rem; color: var(--muted-ink); font-weight: 500; margin-bottom: 0.55rem; }
 
-    /* ESTRELAS DE AVALIAÇÃO */
     .book-rating {
       display: inline-flex;
       align-items: center;
@@ -522,7 +527,6 @@
         </div>
       </div>
 
-      <!-- BANNER DE LANÇAMENTO -->
       <div class="launch-banner-wrap" id="launchBannerWrap" style="display:none;"></div>
 
       <div id="catalogoGridSection" class="section-wrap">
@@ -796,6 +800,17 @@
       const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
       const autorTexto = livro.autor ? `<p class="book-author">${livro.autor}</p>` : '';
 
+      const linkLimpo = (livro.linkLivro || '').trim();
+      const temLinkValido =
+        linkLimpo !== '' &&
+        linkLimpo !== '#' &&
+        linkLimpo !== '#catalogo' &&
+        !/^javascript:/i.test(linkLimpo);
+
+      const botaoAcessoHtml = temLinkValido
+        ? `<a href="${linkLimpo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acessar Livro</a>`
+        : `<span class="btn btn-disabled" aria-disabled="true">Em breve</span>`;
+
       const capaHtml = livro.imagemCapa
         ? `<div class="book-cover-frame"><img src="${livro.imagemCapa}" alt="${livro.titulo}" class="book-cover-img"></div>`
         : `<div class="book-cover" style="background-color: ${corTema};">
@@ -816,7 +831,7 @@
           <p class="book-synopsis">${livro.sinopse}</p>
           <div class="book-actions">
             <button class="btn btn-outline" onclick="openReader(${index})">Ler Amostra</button>
-            <a href="${livro.linkLivro || '#catalogo'}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Livro</a>
+            ${botaoAcessoHtml}
           </div>
         </div>
       `;
