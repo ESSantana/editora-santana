@@ -51,7 +51,17 @@
       descricaoEducacao: "Guias de estudo, métodos de organização, resumos didáticos e materiais práticos para estudantes.",
       descricaoHistorias: "Contos, novelas e romances originais com foco em personagens marcantes, mistério e fantasia.",
 
-      // 6. SEUS LIVROS (Para adicionar mais, copie de { até }, e cole abaixo)
+      // 6. AUTORES (A chave deve ser igual ao campo "autor" do livro)
+      autores: {
+        "Helder Santana": {
+          foto: "./Logo elegante.jpg",
+          bio: "Escritor e criador da Editora Santana, dedicado a obras educativas e narrativas digitais.",
+          instagram: "@editorasantanaofc",
+          linkInstagram: "https://www.instagram.com/editorasantanaofc/"
+        }
+      },
+
+      // 7. SEUS LIVROS (Para adicionar mais, copie de { até }, e cole abaixo)
       // avaliacao: número de 0 a 5 (aceita 4.5). Deixe null ou "" para esconder as estrelas.
       // totalAvaliacoes: opcional (ex: "12"). Deixe "" se não quiser mostrar o número.
       livros: [
@@ -330,7 +340,6 @@
       box-shadow: 0 18px 34px -20px rgba(28, 25, 23, 0.35);
     }
 
-    /* BOTÃO DE FAVORITAR */
     .fav-btn {
       position: absolute;
       top: 0.75rem;
@@ -397,7 +406,23 @@
       padding: 0.22rem 0.65rem; border-radius: 4px; margin-bottom: 0.65rem; color: #FFF;
     }
     .book-title { font-size: 1.42rem; margin-bottom: 0.2rem; line-height: 1.22; }
-    .book-author { font-size: 0.88rem; color: var(--muted-ink); font-weight: 500; margin-bottom: 0.55rem; }
+    .author-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      text-align: left;
+      width: fit-content;
+      margin-bottom: 0.55rem;
+      transition: color 0.15s ease;
+    }
+    .author-link:hover { color: var(--accent-color); }
 
     .book-rating {
       display: inline-flex;
@@ -421,7 +446,6 @@
     .book-actions { display: flex; gap: 0.55rem; }
     .book-actions .btn { flex: 1; padding: 0.62rem 0.75rem; font-size: 0.825rem; }
 
-    /* FAVORITOS NA ABA LOGIN */
     .favorites-panel {
       margin-top: 2rem;
       padding-top: 1.5rem;
@@ -469,9 +493,7 @@
       padding: 2.2rem;
       box-shadow: var(--card-shadow);
     }
-    .form-card-wide {
-      max-width: 960px;
-    }
+    .form-card-wide { max-width: 960px; }
     .form-card h2 { font-size: 2rem; margin-bottom: 0.45rem; }
     .form-card .sub { color: var(--muted-ink); font-size: 0.92rem; margin-bottom: 1.5rem; }
     .form-group { margin-bottom: 1.1rem; }
@@ -546,6 +568,34 @@
       display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     }
     .reader-content { padding: 2rem; overflow-y: auto; font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.8; white-space: pre-line; }
+
+    .author-modal {
+      background: var(--bg-paper);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.35);
+    }
+    .author-modal-body {
+      padding: 1.75rem;
+      text-align: center;
+    }
+    .author-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--border-soft);
+      margin: 0 auto 1rem;
+      display: block;
+    }
+    .author-bio {
+      font-family: 'Lora', serif;
+      color: var(--muted-ink);
+      font-size: 0.98rem;
+      margin: 0.75rem 0 1.4rem;
+    }
 
     footer {
       max-width: 1120px; width: 100%; margin: 0 auto; padding: 2rem 1.5rem;
@@ -737,11 +787,21 @@
         <div>
           <span id="modalCollection" style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#57534E;"></span>
           <h3 id="modalTitle" style="font-size:1.35rem;"></h3>
-          <p id="modalAuthor" style="font-size:0.85rem; color:#57534E;"></p>
+          <div id="modalAuthorWrap"></div>
         </div>
         <button class="btn btn-outline" onclick="closeReader()" style="padding:0.4rem 0.85rem;">Fechar</button>
       </div>
       <div class="reader-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authorModal" onclick="closeAuthorModal()">
+    <div class="author-modal" onclick="event.stopPropagation()">
+      <div class="reader-header">
+        <h3 id="authorModalName" style="font-size:1.35rem;"></h3>
+        <button class="btn btn-outline" onclick="closeAuthorModal()" style="padding:0.4rem 0.85rem;">Fechar</button>
+      </div>
+      <div class="author-modal-body" id="authorModalBody"></div>
     </div>
   </div>
 
@@ -757,6 +817,10 @@
     const LOGIN_KEY = 'editora_santana_user';
     const FAVORITES_KEY = 'editora_santana_favorites';
     let currentCatalogFilter = 'todos';
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
 
     function getFavorites() {
       try {
@@ -939,7 +1003,9 @@
       const isEdu = livro.categoria === 'educacao';
       const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
       const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
-      const autorTexto = livro.autor ? `<p class="book-author">${livro.autor}</p>` : '';
+      const autorTexto = livro.autor
+        ? `<button type="button" class="author-link" onclick="openAuthorModal('${escapeAttr(livro.autor)}')" title="Ver biografia do autor">${livro.autor}</button>`
+        : '';
       const favAtivo = isBookFavorite(livro.titulo);
 
       const linkLimpo = (livro.linkLivro || '').trim();
@@ -1088,13 +1154,40 @@
       const livro = CONFIG_SITE.livros[index];
       document.getElementById('modalCollection').textContent = livro.categoria === 'educacao' ? 'Santana Educação' : 'Santana Histórias';
       document.getElementById('modalTitle').textContent = livro.titulo;
-      document.getElementById('modalAuthor').textContent = livro.autor || '';
+      document.getElementById('modalAuthorWrap').innerHTML = livro.autor
+        ? `<button type="button" class="author-link" style="margin-bottom:0;" onclick="closeReader(); openAuthorModal('${escapeAttr(livro.autor)}')">${livro.autor}</button>`
+        : '';
       document.getElementById('modalBody').textContent = livro.amostraTexto;
       document.getElementById('readerModal').classList.add('open');
     }
 
     function closeReader() {
       document.getElementById('readerModal').classList.remove('open');
+    }
+
+    function openAuthorModal(nomeAutor) {
+      const info = (CONFIG_SITE.autores && CONFIG_SITE.autores[nomeAutor]) || {};
+      const iniciais = (nomeAutor || 'A').split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+      const fallbackAvatar = `<div class="monogram" style="width:96px;height:96px;font-size:2rem;border-radius:999px;margin:0 auto 1rem;">${iniciais}</div>`;
+      const fotoHtml = info.foto
+        ? `<img src="${info.foto}" alt="${nomeAutor}" class="author-photo" onerror="this.outerHTML='${escapeAttr(fallbackAvatar)}'">`
+        : fallbackAvatar;
+
+      const socialHtml = info.linkInstagram
+        ? `<a href="${info.linkInstagram}" target="_blank" rel="noopener noreferrer" class="insta-btn insta-btn-wide">${INSTA_ICON_SVG}<span>${info.instagram || 'Instagram'}</span></a>`
+        : '';
+
+      document.getElementById('authorModalName').textContent = nomeAutor;
+      document.getElementById('authorModalBody').innerHTML = `
+        ${fotoHtml}
+        <p class="author-bio">${info.bio || 'Biografia em atualização.'}</p>
+        ${socialHtml}
+      `;
+      document.getElementById('authorModal').classList.add('open');
+    }
+
+    function closeAuthorModal() {
+      document.getElementById('authorModal').classList.remove('open');
     }
 
     renderCatalog();
