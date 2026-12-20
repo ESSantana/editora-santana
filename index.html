@@ -1459,7 +1459,16 @@
         if (historico.length > 8) { historico = historico.slice(-8); }
       }
 
+      function esconderBotoes() {
+        quick.style.display = 'none';
+      }
+
+      function mostrarBotoes() {
+        quick.style.display = '';
+      }
+
       function responder(chave) {
+        esconderBotoes();
         addMsg(escapar(RESPOSTAS[chave].pergunta), 'user');
         registrar('user', RESPOSTAS[chave].pergunta);
         setTimeout(function () {
@@ -1483,6 +1492,7 @@
       function abrir() {
         panel.classList.add('open');
         fab.setAttribute('aria-expanded', 'true');
+        mostrarBotoes();
         if (!iniciado) {
           iniciado = true;
           addMsg('Olá! Eu sou o <strong>Léo</strong>, do atendimento da Editora Santana. 👋\nComo posso te ajudar? Escolha uma pergunta abaixo ou escreva sua dúvida.', 'bot');
@@ -1520,6 +1530,7 @@
         e.preventDefault();
         var texto = input.value.trim();
         if (!texto || aguardando) { return; }
+        esconderBotoes();
         input.value = '';
         addMsg(escapar(texto), 'user');
         aguardando = true;
