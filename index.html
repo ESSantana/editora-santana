@@ -1328,6 +1328,9 @@
   <style>
     #leoFab{position:fixed;right:1rem;bottom:1rem;z-index:90;background:#1C1917;color:#FAF8F5;border:none;border-radius:999px;padding:.8rem 1.2rem;font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(28,25,23,.28);display:flex;align-items:center;gap:.5rem}
     #leoFab:hover{background:#B45309}
+    .leo-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;flex:none}
+    .leo-head .leo-avatar{width:42px;height:42px}
+    .leo-head-info{display:flex;align-items:center;gap:.65rem;min-width:0}
     #leoFab:focus-visible,#leoPanel button:focus-visible,#leoPanel input:focus-visible{outline:3px solid #B45309;outline-offset:2px}
     #leoPanel{position:fixed;right:1rem;bottom:4.6rem;z-index:91;width:min(350px,calc(100vw - 2rem));max-height:min(540px,calc(100dvh - 6.5rem));background:#FAF8F5;color:#1C1917;border:1px solid #E7DFD3;border-radius:18px;box-shadow:0 18px 48px rgba(28,25,23,.30);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
     #leoPanel.open{display:flex}
@@ -1353,14 +1356,17 @@
   </style>
 
   <button id="leoFab" type="button" aria-label="Abrir chat de atendimento com o Léo" aria-haspopup="dialog" aria-expanded="false">
-    <span aria-hidden="true">💬</span> Falar com o Léo
+    <img class="leo-avatar" src="leo.svg" alt="" aria-hidden="true"> Falar com o Léo
   </button>
 
   <section id="leoPanel" role="dialog" aria-modal="false" aria-label="Chat de atendimento da Editora Santana">
     <div class="leo-head">
-      <div>
-        <strong>Léo</strong>
-        <small>Atendimento da Editora Santana</small>
+      <div class="leo-head-info">
+        <img class="leo-avatar" src="leo.svg" alt="Léo, atendimento da Editora Santana">
+        <div>
+          <strong>Léo</strong>
+          <small>Atendimento da Editora Santana</small>
+        </div>
       </div>
       <button id="leoClose" type="button" aria-label="Fechar chat">&times;</button>
     </div>
