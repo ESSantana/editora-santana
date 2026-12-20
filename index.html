@@ -603,6 +603,44 @@
       border-top: 1px solid var(--border-soft);
     }
 
+    /* Serviços — Publique seu livro (mesma identidade visual do site) */
+    .services-hero { max-width: 1120px; margin: 0 auto; padding: 4rem 1.5rem 1rem; text-align: center; }
+    .services-hero h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; max-width: 780px; margin: 0 auto 1.25rem; letter-spacing: -0.015em; }
+    .services-hero p { font-family: 'Lora', serif; font-size: 1.08rem; color: var(--muted-ink); max-width: 640px; margin: 0 auto; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: #FFF; border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 1.6rem 1.5rem; box-shadow: var(--card-shadow);
+      display: flex; flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px -20px rgba(28, 25, 23, 0.35); }
+    .service-card h3 { font-size: 1.45rem; line-height: 1.2; margin-bottom: 0.45rem; }
+    .service-card p { font-size: 0.92rem; color: var(--muted-ink); flex: 1; margin-bottom: 1.2rem; }
+    .service-price { font-size: 0.85rem; color: var(--muted-ink); }
+    .service-price strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; line-height: 1.1; color: var(--text-ink); }
+    .service-price .per { font-size: 0.9rem; color: var(--muted-ink); }
+    .service-card-featured { background: linear-gradient(135deg, #1C1917 0%, #292524 100%); color: #FAF8F5; border-color: rgba(255,255,255,0.08); }
+    .service-card-featured p { color: rgba(250, 248, 245, 0.82); }
+    .service-card-featured .service-price { color: rgba(250, 248, 245, 0.82); }
+    .service-card-featured .service-price strong { color: #FFF; }
+    .service-card-featured .service-price .per { color: rgba(250, 248, 245, 0.82); }
+    .services-note { max-width: 760px; margin: 2rem auto 0; text-align: center; font-size: 0.9rem; color: var(--muted-ink); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+    .step-card { padding: 1.4rem; border: 1px solid var(--border-soft); border-radius: 8px; background: #FFF; box-shadow: var(--card-shadow); }
+    .step-number {
+      width: 36px; height: 36px; border-radius: 999px;
+      background: var(--accent-color); color: #FFF;
+      font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.15rem;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 0.8rem;
+    }
+    .step-card h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .step-card p { font-size: 0.9rem; color: var(--muted-ink); }
+    .services-cta { text-align: center; padding-top: 1rem; }
+    .services-cta h3 { font-size: 2rem; margin-bottom: 0.6rem; }
+    .services-cta p { font-family: 'Lora', serif; color: var(--muted-ink); max-width: 560px; margin: 0 auto 1.6rem; }
+    .services-cta-buttons { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+
     @media (max-width: 768px) {
       .about-container { grid-template-columns: 1fr; gap: 2rem; }
       .hero { padding: 3rem 1.25rem 2rem; }
@@ -618,6 +656,7 @@
       <div class="nav-right">
         <nav class="tabs-nav" aria-label="Abas principais">
           <button class="tab-btn active" data-tab="catalogo" onclick="switchTab('catalogo')">Catálogo</button>
+          <button class="tab-btn" data-tab="servicos" onclick="switchTab('servicos')">Publique seu livro</button>
           <button class="tab-btn" data-tab="login" onclick="switchTab('login')">Login</button>
           <button class="tab-btn" data-tab="contato" onclick="switchTab('contato')">Contato</button>
           <button class="tab-btn" data-tab="busca" onclick="switchTab('busca')">Busca</button>
@@ -669,6 +708,99 @@
               <h3 id="titleLineFic">Coleção Santana Histórias</h3>
               <p id="descLineFic"></p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-servicos" class="tab-panel">
+      <div class="services-hero">
+        <span class="hero-tag">Preços de lançamento</span>
+        <h2>Publique seu livro com a Editora Santana</h2>
+        <p>Você escreveu um livro e não sabe por onde começar? A Editora Santana cuida das etapas para o seu livro sair do arquivo e chegar ao leitor, com contrato e registro feitos do jeito certo.</p>
+      </div>
+
+      <div class="section-wrap">
+        <div class="section-header">
+          <h2>Serviços para autores</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Revisão de texto</h3>
+            <p>Correção e ajuste do texto antes de publicar, para o seu livro sair limpo e profissional.</p>
+            <div class="service-price">a partir de<strong>R$ 2<span class="per"> por página</span></strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Capa</h3>
+            <p>Capa feita para o seu livro chamar atenção na prateleira e na tela, com frente, lombada e contracapa.</p>
+            <div class="service-price">a partir de<strong>R$ 99</strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Diagramação</h3>
+            <p>Páginas organizadas e bem montadas, prontas para imprimir e para e-book.</p>
+            <div class="service-price">a partir de<strong>R$ 1,50<span class="per"> por página</span></strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>ISBN e ficha catalográfica</h3>
+            <p>O registro oficial do seu livro, para ele poder ser vendido em livrarias e plataformas.</p>
+            <div class="service-price">valor fixo<strong>R$ 129</strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Publicação na Amazon</h3>
+            <p>Seu livro publicado e à venda na Amazon, para leitores do Brasil inteiro.</p>
+            <div class="service-price">a partir de<strong>R$ 99</strong></div>
+          </article>
+
+          <article class="service-card service-card-featured">
+            <span class="launch-badge">Pacote completo</span>
+            <h3>Tudo junto, do arquivo ao leitor</h3>
+            <p>Revisão, capa, diagramação, ISBN com ficha catalográfica e publicação na Amazon em um pacote só.</p>
+            <div class="service-price">a partir de<strong>R$ 599</strong></div>
+          </article>
+        </div>
+
+        <p class="services-note">Preços de lançamento, no modelo &ldquo;a partir de&rdquo;. O valor final depende do tamanho e das características do seu livro e é confirmado com você antes de qualquer contrato.</p>
+      </div>
+
+      <div class="section-wrap" style="padding-top:0;">
+        <div class="section-header">
+          <h2>Como funciona</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Você chama a editora</h3>
+            <p>Conta sobre o seu livro: tema, tamanho e em que etapa ele está.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>A gente combina tudo</h3>
+            <p>Avaliamos o material, fechamos o orçamento e formalizamos com contrato.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Seu livro é produzido</h3>
+            <p>Ele passa por revisão, capa e diagramação, com você acompanhando.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <h3>Registro e publicação</h3>
+            <p>Registramos o ISBN e publicamos o seu livro para chegar ao leitor.</p>
+          </div>
+        </div>
+
+        <div class="services-cta" style="margin-top:3rem;">
+          <h3>Quer publicar o seu livro?</h3>
+          <p>Peça um orçamento sem compromisso e conte sobre o seu livro. A gente responde e combina o melhor caminho para você.</p>
+          <div class="services-cta-buttons">
+            <a class="btn btn-primary" href="https://www.instagram.com/editorasantanaofc/" target="_blank" rel="noopener noreferrer">Pedir orçamento no Instagram</a>
+            <a class="btn btn-outline" href="mailto:editorasantana.oficial@gmail.com?subject=Quero%20publicar%20meu%20livro%20%E2%80%94%20pedido%20de%20or%C3%A7amento">Pedir orçamento por e-mail</a>
           </div>
         </div>
       </div>
