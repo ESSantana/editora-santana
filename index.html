@@ -1324,7 +1324,7 @@
     renderCatalog();
     updateLoginUI();
   </script>
-  <!-- Léo — atendimento com respostas prontas (sem IA) -->
+  <!-- Léo — atendimento com IA (Gemini via /api/leo) + respostas prontas de reserva -->
   <style>
     #leoFab{position:fixed;right:1rem;bottom:1rem;z-index:90;background:#1C1917;color:#FAF8F5;border:none;border-radius:999px;padding:.8rem 1.2rem;font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(28,25,23,.28);display:flex;align-items:center;gap:.5rem}
     #leoFab:hover{background:#B45309}
@@ -1347,6 +1347,8 @@
     #leoForm{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #E7DFD3;background:#fff}
     #leoInput{flex:1;border:1px solid #E7DFD3;border-radius:999px;padding:.6rem .9rem;font-size:.92rem;font-family:Inter,system-ui,sans-serif;background:#FAF8F5;color:#1C1917;min-width:0}
     #leoSend{background:#B45309;color:#fff;border:none;border-radius:999px;padding:.6rem 1rem;font-weight:600;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+    #leoSend:disabled{opacity:.55;cursor:wait}
+    .leo-msg.typing{opacity:.75;font-style:italic}
     @media (max-width:480px){#leoPanel{right:.6rem;bottom:4.4rem}#leoFab{right:.6rem;bottom:.6rem}}
   </style>
 
@@ -1431,6 +1433,8 @@
       var form = document.getElementById('leoForm');
       var input = document.getElementById('leoInput');
       var iniciado = false;
+      var historico = [];
+      var aguardando = false;
 
       function addMsg(html, quem) {
         var div = document.createElement('div');
@@ -1438,11 +1442,42 @@
         div.innerHTML = html;
         msgs.appendChild(div);
         msgs.scrollTop = msgs.scrollHeight;
+        return div;
+      }
+
+      function escapar(t) {
+        return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function textoParaHtml(t) {
+        return escapar(t).replace(/(https?:\/\/[^\s<]+)/g,
+          '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
+
+      function registrar(role, text) {
+        historico.push({ role: role, text: text });
+        if (historico.length > 8) { historico = historico.slice(-8); }
       }
 
       function responder(chave) {
-        addMsg(RESPOSTAS[chave].pergunta, 'user');
-        setTimeout(function () { addMsg(RESPOSTAS[chave].html, 'bot'); }, 350);
+        addMsg(escapar(RESPOSTAS[chave].pergunta), 'user');
+        registrar('user', RESPOSTAS[chave].pergunta);
+        setTimeout(function () {
+          addMsg(RESPOSTAS[chave].html, 'bot');
+          registrar('model', RESPOSTAS[chave].html.replace(/<[^>]+>/g, ''));
+        }, 350);
+      }
+
+      function fallback(texto) {
+        var t = normalizar(texto);
+        var chave = null;
+        if (/(preco|precos|quanto custa|valor|custa|pacote)/.test(t)) { chave = 'precos'; }
+        else if (/(orcamento|contratar|publicar meu|quero publicar)/.test(t)) { chave = 'orcamento'; }
+        else if (/(como funciona|passos|etapas|processo)/.test(t)) { chave = 'comoFunciona'; }
+        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente)/.test(t)) { chave = 'avulso'; }
+        else if (/(comprar|amazon|onde compro|adquirir|livro)/.test(t)) { chave = 'comprar'; }
+        else if (/(matematica|6o|9o|ano|aluno|escola)/.test(t)) { chave = 'matematica'; }
+        addMsg(chave ? RESPOSTAS[chave].html : PADRAO, 'bot');
       }
 
       function abrir() {
@@ -1484,20 +1519,48 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var texto = input.value.trim();
-        if (!texto) { return; }
+        if (!texto || aguardando) { return; }
         input.value = '';
-        addMsg(texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'user');
-        var t = normalizar(texto);
-        var chave = null;
-        if (/(preco|precos|quanto custa|valor|custa|pacote)/.test(t)) { chave = 'precos'; }
-        else if (/(orcamento|contratar|publicar meu|quero publicar)/.test(t)) { chave = 'orcamento'; }
-        else if (/(como funciona|passos|etapas|processo)/.test(t)) { chave = 'comoFunciona'; }
-        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente)/.test(t)) { chave = 'avulso'; }
-        else if (/(comprar|amazon|onde compro|adquirir|livro)/.test(t)) { chave = 'comprar'; }
-        else if (/(matematica|6o|9o|ano|aluno|escola)/.test(t)) { chave = 'matematica'; }
-        setTimeout(function () {
-          addMsg(chave ? RESPOSTAS[chave].html : PADRAO, 'bot');
-        }, 350);
+        addMsg(escapar(texto), 'user');
+        aguardando = true;
+        var sendBtn = document.getElementById('leoSend');
+        sendBtn.disabled = true;
+        var digitando = addMsg('Léo está digitando...', 'bot typing');
+        var historicoAntes = historico.slice();
+        registrar('user', texto);
+
+        function encerrar() {
+          digitando.remove();
+          aguardando = false;
+          sendBtn.disabled = false;
+          input.focus();
+        }
+
+        var controller = ('AbortController' in window) ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+        fetch('/api/leo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: texto, history: historicoAntes }),
+          signal: controller ? controller.signal : undefined
+        }).then(function (r) {
+          if (!r.ok) { throw new Error('api'); }
+          return r.json();
+        }).then(function (data) {
+          if (timer) { clearTimeout(timer); }
+          encerrar();
+          if (data && data.reply) {
+            addMsg(textoParaHtml(data.reply), 'bot');
+            registrar('model', data.reply);
+          } else {
+            fallback(texto);
+          }
+        }).catch(function () {
+          if (timer) { clearTimeout(timer); }
+          encerrar();
+          fallback(texto);
+        });
       });
     })();
   </script>
