@@ -1324,5 +1324,182 @@
     renderCatalog();
     updateLoginUI();
   </script>
+  <!-- Léo — atendimento com respostas prontas (sem IA) -->
+  <style>
+    #leoFab{position:fixed;right:1rem;bottom:1rem;z-index:90;background:#1C1917;color:#FAF8F5;border:none;border-radius:999px;padding:.8rem 1.2rem;font-family:Inter,system-ui,sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(28,25,23,.28);display:flex;align-items:center;gap:.5rem}
+    #leoFab:hover{background:#B45309}
+    #leoFab:focus-visible,#leoPanel button:focus-visible,#leoPanel input:focus-visible{outline:3px solid #B45309;outline-offset:2px}
+    #leoPanel{position:fixed;right:1rem;bottom:4.6rem;z-index:91;width:min(350px,calc(100vw - 2rem));max-height:min(540px,calc(100dvh - 6.5rem));background:#FAF8F5;color:#1C1917;border:1px solid #E7DFD3;border-radius:18px;box-shadow:0 18px 48px rgba(28,25,23,.30);display:none;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+    #leoPanel.open{display:flex}
+    .leo-head{background:#1C1917;color:#FAF8F5;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+    .leo-head strong{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.02em}
+    .leo-head small{display:block;font-size:.75rem;opacity:.75;font-family:Inter,system-ui,sans-serif}
+    #leoClose{background:transparent;border:none;color:#FAF8F5;font-size:1.3rem;line-height:1;cursor:pointer;padding:.25rem .5rem;border-radius:8px}
+    #leoMsgs{padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;font-size:.92rem;line-height:1.45}
+    .leo-msg{max-width:88%;padding:.65rem .85rem;border-radius:14px;white-space:pre-line}
+    .leo-msg.bot{background:#fff;border:1px solid #E7DFD3;border-bottom-left-radius:4px;align-self:flex-start}
+    .leo-msg.user{background:#B45309;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+    .leo-msg a{color:#B45309;font-weight:600}
+    .leo-msg.user a{color:#fff}
+    #leoQuick{padding:.4rem 1rem .8rem;display:flex;flex-wrap:wrap;gap:.45rem}
+    .leo-chip{background:#fff;border:1px solid #B45309;color:#B45309;border-radius:999px;padding:.45rem .8rem;font-size:.82rem;font-weight:600;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+    .leo-chip:hover{background:#B45309;color:#fff}
+    #leoForm{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #E7DFD3;background:#fff}
+    #leoInput{flex:1;border:1px solid #E7DFD3;border-radius:999px;padding:.6rem .9rem;font-size:.92rem;font-family:Inter,system-ui,sans-serif;background:#FAF8F5;color:#1C1917;min-width:0}
+    #leoSend{background:#B45309;color:#fff;border:none;border-radius:999px;padding:.6rem 1rem;font-weight:600;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+    @media (max-width:480px){#leoPanel{right:.6rem;bottom:4.4rem}#leoFab{right:.6rem;bottom:.6rem}}
+  </style>
+
+  <button id="leoFab" type="button" aria-label="Abrir chat de atendimento com o Léo" aria-haspopup="dialog" aria-expanded="false">
+    <span aria-hidden="true">💬</span> Falar com o Léo
+  </button>
+
+  <section id="leoPanel" role="dialog" aria-modal="false" aria-label="Chat de atendimento da Editora Santana">
+    <div class="leo-head">
+      <div>
+        <strong>Léo</strong>
+        <small>Atendimento da Editora Santana</small>
+      </div>
+      <button id="leoClose" type="button" aria-label="Fechar chat">&times;</button>
+    </div>
+    <div id="leoMsgs" aria-live="polite"></div>
+    <div id="leoQuick" aria-label="Perguntas frequentes"></div>
+    <form id="leoForm">
+      <input id="leoInput" type="text" placeholder="Escreva sua dúvida..." aria-label="Escreva sua dúvida" autocomplete="off" maxlength="300">
+      <button id="leoSend" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <script>
+    (function () {
+      var INSTAGRAM = 'https://www.instagram.com/editorasantanaofc/';
+      var EMAIL = 'editorasantana.oficial@gmail.com';
+
+      var RESPOSTAS = {
+        comprar: {
+          pergunta: 'Onde compro os livros?',
+          html: 'Você encontra nossos livros na Amazon:\n\n' +
+            '📘 <a href="https://www.amazon.com.br/dp/B0HKC1S1WZ" target="_blank" rel="noopener noreferrer">Matemática: A Luz da Ciência</a>\n' +
+            '📗 <a href="https://www.amazon.com.br/dp/B0HWG96C4D" target="_blank" rel="noopener noreferrer">Matemática: A Luz da Ciência — Caderno de Questões</a>\n\n' +
+            'E o <em>Menos Ansiedade, Mais Paz</em>, sobre estoicismo no dia a dia, está em breve. 📚'
+        },
+        matematica: {
+          pergunta: 'Para quem é o livro de matemática?',
+          html: 'O <em>Matemática: A Luz da Ciência</em> foi feito para alunos do 6º ao 9º ano que querem entender a matemática de verdade: explicações simples, passo a passo, sem depender de decoreba. Também ajuda pais e mães que querem acompanhar os estudos dos filhos. 📘'
+        },
+        precos: {
+          pergunta: 'Quanto custa publicar meu livro?',
+          html: 'Estamos com preços de lançamento, no modelo "a partir de":\n\n' +
+            '• Revisão de texto: a partir de R$ 2 por página\n' +
+            '• Capa: a partir de R$ 99\n' +
+            '• Diagramação: a partir de R$ 1,50 por página\n' +
+            '• ISBN + ficha catalográfica: R$ 129\n' +
+            '• Publicação na Amazon: a partir de R$ 99\n' +
+            '• Pacote completo: a partir de R$ 599\n\n' +
+            'O valor final depende do tamanho e das características do seu livro e é confirmado com você antes de qualquer contrato. Quer um orçamento do seu livro?'
+        },
+        comoFunciona: {
+          pergunta: 'Como funciona publicar com vocês?',
+          html: 'Funciona em 4 passos:\n\n' +
+            '1️⃣ Você chama a editora e conta sobre o seu livro: tema, tamanho e em que etapa ele está.\n' +
+            '2️⃣ A gente combina tudo: avaliamos o material, fechamos o orçamento e formalizamos com contrato.\n' +
+            '3️⃣ Seu livro é produzido: passa por revisão, capa e diagramação, com você acompanhando.\n' +
+            '4️⃣ Registro e publicação: registramos o ISBN e publicamos o seu livro para chegar ao leitor.'
+        },
+        orcamento: {
+          pergunta: 'Quero pedir um orçamento',
+          html: 'Boa! Peça sem compromisso por aqui:\n\n' +
+            '📸 Instagram: <a href="' + INSTAGRAM + '" target="_blank" rel="noopener noreferrer">@editorasantanaofc</a>\n' +
+            '✉️ E-mail: <a href="mailto:' + EMAIL + '?subject=Quero%20publicar%20meu%20livro%20%E2%80%94%20pedido%20de%20or%C3%A7amento">' + EMAIL + '</a>\n\n' +
+            'Conta um pouquinho do seu livro (tema e tamanho aproximado) que a gente responde com o melhor caminho para você.'
+        },
+        avulso: {
+          pergunta: 'Vocês fazem só capa/diagramação?',
+          html: 'Fazemos, sim! Você pode contratar só o serviço que precisa — capa, diagramação, revisão, ISBN com ficha ou publicação na Amazon — ou o pacote completo, do arquivo ao leitor. Na aba "Publique seu livro" do site tem todos os preços de lançamento.'
+        }
+      };
+
+      var PADRAO = 'Boa pergunta! Por aqui eu respondo as dúvidas mais frequentes pelos botões abaixo. ' +
+        'Para qualquer outra coisa, fala direto com a editora:\n\n' +
+        '📸 Instagram: <a href="' + INSTAGRAM + '" target="_blank" rel="noopener noreferrer">@editorasantanaofc</a>\n' +
+        '✉️ E-mail: <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>';
+
+      var fab = document.getElementById('leoFab');
+      var panel = document.getElementById('leoPanel');
+      var msgs = document.getElementById('leoMsgs');
+      var quick = document.getElementById('leoQuick');
+      var form = document.getElementById('leoForm');
+      var input = document.getElementById('leoInput');
+      var iniciado = false;
+
+      function addMsg(html, quem) {
+        var div = document.createElement('div');
+        div.className = 'leo-msg ' + quem;
+        div.innerHTML = html;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      function responder(chave) {
+        addMsg(RESPOSTAS[chave].pergunta, 'user');
+        setTimeout(function () { addMsg(RESPOSTAS[chave].html, 'bot'); }, 350);
+      }
+
+      function abrir() {
+        panel.classList.add('open');
+        fab.setAttribute('aria-expanded', 'true');
+        if (!iniciado) {
+          iniciado = true;
+          addMsg('Olá! Eu sou o <strong>Léo</strong>, do atendimento da Editora Santana. 👋\nComo posso te ajudar? Escolha uma pergunta abaixo ou escreva sua dúvida.', 'bot');
+          Object.keys(RESPOSTAS).forEach(function (chave) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'leo-chip';
+            b.textContent = RESPOSTAS[chave].pergunta;
+            b.addEventListener('click', function () { responder(chave); });
+            quick.appendChild(b);
+          });
+        }
+        input.focus();
+      }
+
+      function fechar() {
+        panel.classList.remove('open');
+        fab.setAttribute('aria-expanded', 'false');
+        fab.focus();
+      }
+
+      fab.addEventListener('click', function () {
+        if (panel.classList.contains('open')) { fechar(); } else { abrir(); }
+      });
+      document.getElementById('leoClose').addEventListener('click', fechar);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) { fechar(); }
+      });
+
+      function normalizar(t) {
+        return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var texto = input.value.trim();
+        if (!texto) { return; }
+        input.value = '';
+        addMsg(texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'user');
+        var t = normalizar(texto);
+        var chave = null;
+        if (/(preco|precos|quanto custa|valor|custa|pacote)/.test(t)) { chave = 'precos'; }
+        else if (/(orcamento|contratar|publicar meu|quero publicar)/.test(t)) { chave = 'orcamento'; }
+        else if (/(como funciona|passos|etapas|processo)/.test(t)) { chave = 'comoFunciona'; }
+        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente)/.test(t)) { chave = 'avulso'; }
+        else if (/(comprar|amazon|onde compro|adquirir|livro)/.test(t)) { chave = 'comprar'; }
+        else if (/(matematica|6o|9o|ano|aluno|escola)/.test(t)) { chave = 'matematica'; }
+        setTimeout(function () {
+          addMsg(chave ? RESPOSTAS[chave].html : PADRAO, 'bot');
+        }, 350);
+      });
+    })();
+  </script>
 </body>
 </html>
