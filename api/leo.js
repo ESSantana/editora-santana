@@ -1,7 +1,7 @@
 // Léo — atendimento com IA da Editora Santana (Gemini)
 // A chave fica SOMENTE na variável de ambiente GEMINI_API_KEY da Vercel.
 
-const MODEL = 'gemini-2.5-flash-lite';
+const MODEL = 'gemini-3.5-flash-lite';
 const MAX_MESSAGE = 600;
 const MAX_HISTORY = 8;
 const MAX_HISTORY_ITEM = 600;
