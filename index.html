@@ -657,7 +657,7 @@
         <nav class="tabs-nav" aria-label="Abas principais">
           <button class="tab-btn active" data-tab="catalogo" onclick="switchTab('catalogo')">Catálogo</button>
           <button class="tab-btn" data-tab="servicos" onclick="switchTab('servicos')">Publique seu livro</button>
-          <button class="tab-btn" data-tab="login" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" data-tab="favoritos" onclick="switchTab('favoritos')">Favoritos</button>
           <button class="tab-btn" data-tab="contato" onclick="switchTab('contato')">Contato</button>
           <button class="tab-btn" data-tab="busca" onclick="switchTab('busca')">Busca</button>
         </nav>
@@ -806,33 +806,12 @@
       </div>
     </section>
 
-    <section id="tab-login" class="tab-panel">
+    <section id="tab-favoritos" class="tab-panel">
       <div class="section-wrap">
-        <div class="form-card" id="loginCardForm">
-          <h2>Login</h2>
-          <p class="sub">Entre com sua conta Google para acessar sua área de leitor da Editora Santana. A gente não pede nem guarda sua senha: quem confirma quem você é o Google, e a sessão fica protegida no servidor.</p>
-          <div id="googleSignInBtn" style="display:flex; justify-content:center; margin:1.2rem 0 0.6rem;"></div>
-          <p id="loginStatus" style="font-size:0.9rem; color:var(--muted-ink); text-align:center; min-height:1.4em;">Carregando login seguro…</p>
-        </div>
-
-        <div class="form-card form-card-wide" id="loginCardLogged" style="display:none;">
-          <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
-            <img id="loggedUserPhoto" alt="" referrerpolicy="no-referrer" style="display:none; width:56px; height:56px; border-radius:999px; object-fit:cover; border:1px solid var(--border-soft);" />
-            <div>
-              <h2 style="margin-bottom:0.2rem;">Olá, <span id="loggedUserName"></span>!</h2>
-              <p class="sub" style="margin-bottom:0;">Você está na sua área de leitor (<span id="loggedUserEmail"></span>).</p>
-            </div>
-          </div>
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="switchTab('catalogo')">Ir para o Catálogo</button>
-            <button class="btn btn-outline" onclick="handleLogout()">Sair</button>
-          </div>
-
-          <div class="favorites-panel">
-            <h3>Seus Livros Favoritos (<span id="favCount">0</span>)</h3>
-            <p style="font-size:0.88rem; color:var(--muted-ink);">Os títulos favoritados ficam salvos neste navegador.</p>
-            <div id="favoritesContainer"></div>
-          </div>
+        <div class="form-card form-card-wide">
+          <h2>Seus Livros Favoritos (<span id="favCount">0</span>)</h2>
+          <p class="sub">Os títulos favoritados ficam salvos neste navegador, sem precisar de login.</p>
+          <div id="favoritesContainer"></div>
         </div>
       </div>
     </section>
@@ -937,7 +916,6 @@
       </svg>
     `;
 
-    const LOGIN_KEY = 'editora_santana_user';
     const FAVORITES_KEY = 'editora_santana_favorites';
     let currentCatalogFilter = 'todos';
 
@@ -1116,8 +1094,8 @@
 
       if (tabName === 'busca') {
         runSearch();
-      } else if (tabName === 'login') {
-        updateLoginUI();
+      } else if (tabName === 'favoritos') {
+        renderFavoritesList();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1224,115 +1202,6 @@
       runSearch();
     }
 
-    // Login de verdade: Google Identity Services + sessão verificada no
-    // servidor (/api/auth). Nada de senha aqui e nada de "logado" guardado
-    // no navegador — quem manda é o cookie protegido que o servidor emite.
-    let currentUser = null;
-    let authChecked = false;
-
-    function setLoginStatus(texto) {
-      const el = document.getElementById('loginStatus');
-      if (el) el.textContent = texto;
-    }
-
-    function showLoggedUser(user) {
-      currentUser = user;
-      const formCard = document.getElementById('loginCardForm');
-      const loggedCard = document.getElementById('loginCardLogged');
-      if (user) {
-        document.getElementById('loggedUserName').textContent = user.nome || 'leitor';
-        document.getElementById('loggedUserEmail').textContent = user.email || '';
-        const foto = document.getElementById('loggedUserPhoto');
-        if (user.foto) {
-          foto.src = user.foto;
-          foto.style.display = 'block';
-        } else {
-          foto.removeAttribute('src');
-          foto.style.display = 'none';
-        }
-        formCard.style.display = 'none';
-        loggedCard.style.display = 'block';
-        renderFavoritesList();
-      } else {
-        formCard.style.display = 'block';
-        loggedCard.style.display = 'none';
-      }
-    }
-
-    async function onGoogleCredential(response) {
-      setLoginStatus('Confirmando seu login com segurança…');
-      try {
-        const r = await fetch('/api/auth', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ credential: response.credential })
-        });
-        const data = await r.json().catch(() => ({}));
-        if (!r.ok || !data.user) throw new Error('login_failed');
-        showLoggedUser(data.user);
-      } catch (e) {
-        setLoginStatus('Não consegui confirmar o login. Tente de novo em instantes.');
-      }
-    }
-
-    function loadGoogleSignIn(clientId) {
-      const render = () => {
-        if (!window.google || !google.accounts || !google.accounts.id) return false;
-        google.accounts.id.initialize({
-          client_id: clientId,
-          callback: onGoogleCredential,
-          auto_select: false
-        });
-        google.accounts.id.renderButton(
-          document.getElementById('googleSignInBtn'),
-          { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'pt-BR', width: 280 }
-        );
-        setLoginStatus('');
-        return true;
-      };
-      if (render()) return;
-      const script = document.createElement('script');
-      script.src = 'https://accounts.google.com/gsi/client';
-      script.async = true;
-      script.onload = () => { if (!render()) setLoginStatus('Não consegui carregar o login do Google. Recarregue a página.'); };
-      script.onerror = () => setLoginStatus('Não consegui carregar o login do Google. Recarregue a página.');
-      document.head.appendChild(script);
-    }
-
-    async function updateLoginUI() {
-      // Limpa o rastro do login antigo (fake, só no navegador).
-      try { localStorage.removeItem(LOGIN_KEY); } catch (e) {}
-      if (authChecked) { showLoggedUser(currentUser); return; }
-      authChecked = true;
-      try {
-        const r = await fetch('/api/auth', { method: 'GET' });
-        const data = await r.json().catch(() => ({}));
-        if (data.user) {
-          showLoggedUser(data.user);
-          return;
-        }
-        showLoggedUser(null);
-        if (data.configured && data.clientId) {
-          loadGoogleSignIn(data.clientId);
-        } else {
-          setLoginStatus('O login está sendo ativado. Volte em breve — por enquanto, fale com a gente pelo Instagram ou e-mail.');
-        }
-      } catch (e) {
-        showLoggedUser(null);
-        setLoginStatus('Não consegui verificar o login agora. Recarregue a página em instantes.');
-      }
-    }
-
-    async function handleLogout() {
-      try { await fetch('/api/auth', { method: 'DELETE' }); } catch (e) {}
-      if (window.google && google.accounts && google.accounts.id) {
-        google.accounts.id.disableAutoSelect();
-      }
-      authChecked = false;
-      showLoggedUser(null);
-      updateLoginUI();
-    }
-
     function handleContact(event) {
       event.preventDefault();
       const nome = document.getElementById('contatoNome').value.trim();
@@ -1387,7 +1256,6 @@
     }
 
     renderCatalog();
-    updateLoginUI();
   </script>
   <!-- Léo — atendimento com IA (Gemini via /api/leo) + respostas prontas de reserva -->
   <style>
