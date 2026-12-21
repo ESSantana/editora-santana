@@ -810,27 +810,19 @@
       <div class="section-wrap">
         <div class="form-card" id="loginCardForm">
           <h2>Login</h2>
-          <p class="sub">Acesse sua conta de leitor ou membro da Editora Santana para salvar seus livros favoritos.</p>
-          <form onsubmit="handleLogin(event)">
-            <div class="form-group">
-              <label for="loginNome">Nome</label>
-              <input type="text" id="loginNome" required placeholder="Seu nome" />
-            </div>
-            <div class="form-group">
-              <label for="loginEmail">E-mail</label>
-              <input type="email" id="loginEmail" required placeholder="seu@email.com" />
-            </div>
-            <div class="form-group">
-              <label for="loginSenha">Senha</label>
-              <input type="password" id="loginSenha" required placeholder="••••••••" />
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
-          </form>
+          <p class="sub">Entre com sua conta Google para acessar sua área de leitor da Editora Santana. A gente não pede nem guarda sua senha: quem confirma quem você é o Google, e a sessão fica protegida no servidor.</p>
+          <div id="googleSignInBtn" style="display:flex; justify-content:center; margin:1.2rem 0 0.6rem;"></div>
+          <p id="loginStatus" style="font-size:0.9rem; color:var(--muted-ink); text-align:center; min-height:1.4em;">Carregando login seguro…</p>
         </div>
 
         <div class="form-card form-card-wide" id="loginCardLogged" style="display:none;">
-          <h2>Olá, <span id="loggedUserName"></span>!</h2>
-          <p class="sub">Sessão ativa no navegador (<span id="loggedUserEmail"></span>).</p>
+          <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <img id="loggedUserPhoto" alt="" referrerpolicy="no-referrer" style="display:none; width:56px; height:56px; border-radius:999px; object-fit:cover; border:1px solid var(--border-soft);" />
+            <div>
+              <h2 style="margin-bottom:0.2rem;">Olá, <span id="loggedUserName"></span>!</h2>
+              <p class="sub" style="margin-bottom:0;">Você está na sua área de leitor (<span id="loggedUserEmail"></span>).</p>
+            </div>
+          </div>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="switchTab('catalogo')">Ir para o Catálogo</button>
             <button class="btn btn-outline" onclick="handleLogout()">Sair</button>
@@ -1232,39 +1224,112 @@
       runSearch();
     }
 
-    function updateLoginUI() {
-      const saved = localStorage.getItem(LOGIN_KEY);
+    // Login de verdade: Google Identity Services + sessão verificada no
+    // servidor (/api/auth). Nada de senha aqui e nada de "logado" guardado
+    // no navegador — quem manda é o cookie protegido que o servidor emite.
+    let currentUser = null;
+    let authChecked = false;
+
+    function setLoginStatus(texto) {
+      const el = document.getElementById('loginStatus');
+      if (el) el.textContent = texto;
+    }
+
+    function showLoggedUser(user) {
+      currentUser = user;
       const formCard = document.getElementById('loginCardForm');
       const loggedCard = document.getElementById('loginCardLogged');
-
-      if (saved) {
-        try {
-          const user = JSON.parse(saved);
-          document.getElementById('loggedUserName').textContent = user.nome;
-          document.getElementById('loggedUserEmail').textContent = user.email;
-          formCard.style.display = 'none';
-          loggedCard.style.display = 'block';
-          renderFavoritesList();
-          return;
-        } catch (e) {}
+      if (user) {
+        document.getElementById('loggedUserName').textContent = user.nome || 'leitor';
+        document.getElementById('loggedUserEmail').textContent = user.email || '';
+        const foto = document.getElementById('loggedUserPhoto');
+        if (user.foto) {
+          foto.src = user.foto;
+          foto.style.display = 'block';
+        } else {
+          foto.removeAttribute('src');
+          foto.style.display = 'none';
+        }
+        formCard.style.display = 'none';
+        loggedCard.style.display = 'block';
+        renderFavoritesList();
+      } else {
+        formCard.style.display = 'block';
+        loggedCard.style.display = 'none';
       }
-      formCard.style.display = 'block';
-      loggedCard.style.display = 'none';
     }
 
-    function handleLogin(event) {
-      event.preventDefault();
-      const nome = document.getElementById('loginNome').value.trim();
-      const email = document.getElementById('loginEmail').value.trim();
-      if (!nome || !email) return;
-
-      localStorage.setItem(LOGIN_KEY, JSON.stringify({ nome, email }));
-      document.getElementById('loginSenha').value = '';
-      updateLoginUI();
+    async function onGoogleCredential(response) {
+      setLoginStatus('Confirmando seu login com segurança…');
+      try {
+        const r = await fetch('/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ credential: response.credential })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.user) throw new Error('login_failed');
+        showLoggedUser(data.user);
+      } catch (e) {
+        setLoginStatus('Não consegui confirmar o login. Tente de novo em instantes.');
+      }
     }
 
-    function handleLogout() {
-      localStorage.removeItem(LOGIN_KEY);
+    function loadGoogleSignIn(clientId) {
+      const render = () => {
+        if (!window.google || !google.accounts || !google.accounts.id) return false;
+        google.accounts.id.initialize({
+          client_id: clientId,
+          callback: onGoogleCredential,
+          auto_select: false
+        });
+        google.accounts.id.renderButton(
+          document.getElementById('googleSignInBtn'),
+          { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'pt-BR', width: 280 }
+        );
+        setLoginStatus('');
+        return true;
+      };
+      if (render()) return;
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.onload = () => { if (!render()) setLoginStatus('Não consegui carregar o login do Google. Recarregue a página.'); };
+      script.onerror = () => setLoginStatus('Não consegui carregar o login do Google. Recarregue a página.');
+      document.head.appendChild(script);
+    }
+
+    async function updateLoginUI() {
+      // Limpa o rastro do login antigo (fake, só no navegador).
+      try { localStorage.removeItem(LOGIN_KEY); } catch (e) {}
+      if (authChecked) { showLoggedUser(currentUser); return; }
+      authChecked = true;
+      try {
+        const r = await fetch('/api/auth', { method: 'GET' });
+        const data = await r.json().catch(() => ({}));
+        if (data.user) {
+          showLoggedUser(data.user);
+          return;
+        }
+        showLoggedUser(null);
+        if (data.configured && data.clientId) {
+          loadGoogleSignIn(data.clientId);
+        } else {
+          setLoginStatus('O login está sendo ativado. Volte em breve — por enquanto, fale com a gente pelo Instagram ou e-mail.');
+        }
+      } catch (e) {
+        showLoggedUser(null);
+        setLoginStatus('Não consegui verificar o login agora. Recarregue a página em instantes.');
+      }
+    }
+
+    async function handleLogout() {
+      try { await fetch('/api/auth', { method: 'DELETE' }); } catch (e) {}
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
+      authChecked = false;
+      showLoggedUser(null);
       updateLoginUI();
     }
 
