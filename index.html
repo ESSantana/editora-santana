@@ -604,6 +604,27 @@
     .book-detail-section p { font-family: 'Lora', serif; font-size: 1.02rem; color: var(--text-ink); }
     .book-detail-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.8rem; }
     .book-detail-actions .btn { padding: 0.85rem 1.4rem; font-size: 0.95rem; }
+    .buy-wrap { position: relative; display: inline-flex; }
+    .buy-btn .buy-caret { margin-left: 0.45rem; font-size: 0.75rem; transition: transform 0.18s; }
+    .buy-wrap.open .buy-caret { transform: rotate(180deg); }
+    .buy-options {
+      display: none; position: absolute; left: 0; bottom: calc(100% + 0.5rem); z-index: 20;
+      width: min(290px, 82vw); background: #FFF; border: 1px solid var(--border-soft);
+      border-radius: 10px; box-shadow: 0 18px 36px -16px rgba(28,25,23,0.35);
+      padding: 0.5rem;
+    }
+    .buy-wrap.open .buy-options { display: block; }
+    .buy-options-title {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--accent-color); padding: 0.45rem 0.7rem 0.3rem;
+    }
+    .buy-option {
+      display: block; padding: 0.65rem 0.7rem; border-radius: 7px;
+      text-decoration: none; color: var(--text-ink); transition: 0.15s;
+    }
+    .buy-option:hover { background: var(--bg-paper); }
+    .buy-option strong { display: block; font-size: 0.95rem; font-weight: 600; }
+    .buy-option span { display: block; font-size: 0.82rem; color: var(--muted-ink); margin-top: 0.1rem; }
     .coming-soon-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.12em;
@@ -1357,14 +1378,34 @@
         linkUiclap !== '' &&
         linkUiclap !== '#' &&
         !/^javascript:/i.test(linkUiclap);
-      const botaoUiclapHtml = temUiclapValido
-        ? `<a href="${escapeHtml(linkUiclap)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Comprar físico na UICLAP</a>`
+      const opcoesCompra = [];
+      if (temLinkValido) {
+        opcoesCompra.push(
+          `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>E-book na Amazon</strong>
+             <span>Leia no Kindle ou no aplicativo</span>
+           </a>`);
+      }
+      if (temUiclapValido) {
+        opcoesCompra.push(
+          `<a href="${escapeHtml(linkUiclap)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Livro físico na UICLAP</strong>
+             <span>Impresso e enviado a cada venda</span>
+           </a>`);
+      }
+      const botaoComprarHtml = opcoesCompra.length
+        ? `<span class="buy-wrap" id="buyWrap">
+             <button type="button" class="btn btn-primary buy-btn" id="buyBtn" aria-haspopup="menu" aria-expanded="false" onclick="toggleBuyOptions(event)">Comprar<span class="buy-caret" aria-hidden="true">▾</span></button>
+             <span class="buy-options" role="menu" aria-label="Opções de compra">
+               <span class="buy-options-title">Escolha como comprar</span>
+               ${opcoesCompra.join('')}
+             </span>
+           </span>`
         : '';
-      document.getElementById('modalActions').innerHTML = temLinkValido
-        ? `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Comprar na Amazon</a>
-           ${botaoUiclapHtml}
-           <a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler amostra na Amazon</a>`
-        : (botaoUiclapHtml || `<span class="btn btn-disabled" aria-disabled="true">Em breve</span>`);
+      document.getElementById('modalActions').innerHTML = botaoComprarHtml
+        ? `${botaoComprarHtml}
+           ${temLinkValido ? `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler amostra na Amazon</a>` : ''}`
+        : `<span class="btn btn-disabled" aria-disabled="true">Em breve</span>`;
       document.getElementById('readerModal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1372,13 +1413,44 @@
     // Compatibilidade: chamadas antigas de amostra abrem o detalhe completo.
     function openReader(index) { openBookDetail(index); }
 
+    function closeBuyOptions() {
+      const wrap = document.getElementById('buyWrap');
+      if (wrap) wrap.classList.remove('open');
+      const btn = document.getElementById('buyBtn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleBuyOptions(event) {
+      event.stopPropagation();
+      const wrap = document.getElementById('buyWrap');
+      const btn = document.getElementById('buyBtn');
+      if (!wrap || !btn) return;
+      const abrir = !wrap.classList.contains('open');
+      wrap.classList.toggle('open', abrir);
+      btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    }
+
+    document.addEventListener('click', function (e) {
+      const wrap = document.getElementById('buyWrap');
+      if (wrap && wrap.classList.contains('open') && !wrap.contains(e.target)) {
+        closeBuyOptions();
+      }
+    });
+
     function closeReader() {
+      closeBuyOptions();
       document.getElementById('readerModal').classList.remove('open');
       document.body.style.overflow = '';
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeReader();
+      if (e.key !== 'Escape') return;
+      const wrap = document.getElementById('buyWrap');
+      if (wrap && wrap.classList.contains('open')) {
+        closeBuyOptions();
+      } else {
+        closeReader();
+      }
     });
 
     function openAuthorModal(nomeAutor) {
