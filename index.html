@@ -74,6 +74,7 @@
           descricao: "Feito para alunos do 6º ao 9º ano que querem entender a matemática de verdade: explicações simples, passo a passo, sem depender de decoreba. Também ajuda pais e mães que querem acompanhar os estudos dos filhos.",
           linkLivro: "https://www.amazon.com.br/dp/B0HKC1S1WZ",
           linkFisicoUiclap: "https://loja.uiclap.com/titulo/ua242479/",
+          linkClubeAutores: "https://clubedeautores.com.br/livro/matematica-a-luz-da-ciencia-2",
           amostraTexto: "Amostra disponível na Amazon.",
           avaliacao: 5,
           totalAvaliacoes: ""
@@ -1242,6 +1243,11 @@
         !/^javascript:/i.test(linkLimpo);
 
       const linkUiclapCard = (livro.linkFisicoUiclap || '').trim();
+      const linkClubeCard = (livro.linkClubeAutores || '').trim();
+      const temClubeCard =
+        linkClubeCard !== '' &&
+        linkClubeCard !== '#' &&
+        !/^javascript:/i.test(linkClubeCard);
       const temUiclapCard =
         linkUiclapCard !== '' &&
         linkUiclapCard !== '#' &&
@@ -1259,6 +1265,13 @@
           `<a href="${escapeHtml(linkUiclapCard)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
              <strong>Comprar na UICLAP</strong>
              <span>Abrir a página do livro na UICLAP</span>
+           </a>`);
+      }
+      if (temClubeCard) {
+        opcoesCompraCard.push(
+          `<a href="${escapeHtml(linkClubeCard)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Comprar no Clube de Autores</strong>
+             <span>Abrir a página do livro no Clube de Autores</span>
            </a>`);
       }
       const botaoAcessoHtml = opcoesCompraCard.length
@@ -1403,6 +1416,11 @@
       document.getElementById('modalDescricao').textContent = livro.descricao || livro.sinopse || '';
       document.getElementById('modalAmostra').textContent = livro.amostraTexto || 'Amostra ainda não disponível.';
       const linkUiclap = (livro.linkFisicoUiclap || '').trim();
+      const linkClube = (livro.linkClubeAutores || '').trim();
+      const temClubeValido =
+        linkClube !== '' &&
+        linkClube !== '#' &&
+        !/^javascript:/i.test(linkClube);
       const temUiclapValido =
         linkUiclap !== '' &&
         linkUiclap !== '#' &&
@@ -1420,6 +1438,13 @@
           `<a href="${escapeHtml(linkUiclap)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
              <strong>Comprar na UICLAP</strong>
              <span>Abrir a página do livro na UICLAP</span>
+           </a>`);
+      }
+      if (temClubeValido) {
+        opcoesCompra.push(
+          `<a href="${escapeHtml(linkClube)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Comprar no Clube de Autores</strong>
+             <span>Abrir a página do livro no Clube de Autores</span>
            </a>`);
       }
       const botaoComprarHtml = opcoesCompra.length
@@ -1575,13 +1600,13 @@
           html: 'Você encontra nossos livros na Amazon:\n\n' +
             '📘 <a href="https://www.amazon.com.br/dp/B0HKC1S1WZ" target="_blank" rel="noopener noreferrer">Matemática: A Luz da Ciência</a>\n' +
             '📗 <a href="https://www.amazon.com.br/dp/B0HWG96C4D" target="_blank" rel="noopener noreferrer">Matemática: A Luz da Ciência — Caderno de Questões</a>\n\n' +
-            'O livro físico do <em>Matemática: A Luz da Ciência</em> você compra na UICLAP, impresso e enviado a cada venda: <a href="https://loja.uiclap.com/titulo/ua242479/" target="_blank" rel="noopener noreferrer">Comprar físico na UICLAP</a>\n\n' +
+            'O livro físico do <em>Matemática: A Luz da Ciência</em> você compra na UICLAP ou no Clube de Autores, impresso e enviado a cada venda: <a href="https://loja.uiclap.com/titulo/ua242479/" target="_blank" rel="noopener noreferrer">Comprar na UICLAP</a> · <a href="https://clubedeautores.com.br/livro/matematica-a-luz-da-ciencia-2" target="_blank" rel="noopener noreferrer">Comprar no Clube de Autores</a>\n\n' +
             'E o <em>Menos Ansiedade, Mais Paz</em>, sobre estoicismo no dia a dia, está em breve. 📚'
         },
         matematica: {
           pergunta: 'Para quem é o livro de matemática?',
           html: 'O <em>Matemática: A Luz da Ciência</em> foi feito para alunos do 6º ao 9º ano que querem entender a matemática de verdade: explicações simples, passo a passo, sem depender de decoreba. Também ajuda pais e mães que querem acompanhar os estudos dos filhos. 📘\n\n' +
-            'Ele está na <a href="https://www.amazon.com.br/dp/B0HKC1S1WZ" target="_blank" rel="noopener noreferrer">Amazon</a> e o livro físico na <a href="https://loja.uiclap.com/titulo/ua242479/" target="_blank" rel="noopener noreferrer">UICLAP</a>.'
+            'Ele está na <a href="https://www.amazon.com.br/dp/B0HKC1S1WZ" target="_blank" rel="noopener noreferrer">Amazon</a> e o livro físico na <a href="https://loja.uiclap.com/titulo/ua242479/" target="_blank" rel="noopener noreferrer">UICLAP</a> e no <a href="https://clubedeautores.com.br/livro/matematica-a-luz-da-ciencia-2" target="_blank" rel="noopener noreferrer">Clube de Autores</a>.'
         },
         precos: {
           pergunta: 'Quanto custa publicar meu livro?',
