@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Editora Santana</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@
       // 1. IDENTIDADE E CONTATO
       nomeEditora: "Editora Santana",
       siglaLogo: "ES",
-      imagemLogo: "./Logo elegante.jpg",
+      imagemLogo: "./logo.svg",
       emailContato: "editorasantana.oficial@gmail.com",
       instagram: "@editorasantanaofc",
       linkInstagram: "https://www.instagram.com/editorasantanaofc/", // Deixe "" para esconder os botões do Instagram
@@ -162,7 +163,8 @@
       display: flex; align-items: center; justify-content: center;
       border-radius: 6px;
     }
-    .brand-logo-img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand-logo-img { height: 48px; width: 48px; border-radius: 50%; object-fit: contain; }
+    .footer-logo-img { height: 38px; width: 38px; border-radius: 50%; object-fit: contain; vertical-align: middle; margin-right: 0.55rem; }
     .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; }
 
     .tabs-nav { display: flex; gap: 0.35rem; flex-wrap: wrap; }
@@ -1058,7 +1060,7 @@
       ? ` • Instagram: <a href="${CONFIG_SITE.linkInstagram}" target="_blank" rel="noopener noreferrer" style="color:inherit;">${CONFIG_SITE.instagram}</a>`
       : (CONFIG_SITE.instagram ? ` • Instagram: ${CONFIG_SITE.instagram}` : '');
 
-    document.getElementById('footerCopy').innerHTML = `<strong>${CONFIG_SITE.nomeEditora}</strong> — Todos os direitos reservados © ${new Date().getFullYear()}`;
+    document.getElementById('footerCopy').innerHTML = `<img src="${CONFIG_SITE.imagemLogo}" alt="${CONFIG_SITE.nomeEditora}" class="footer-logo-img"><strong>${CONFIG_SITE.nomeEditora}</strong> — Todos os direitos reservados © ${new Date().getFullYear()}`;
     document.getElementById('footerLinks').innerHTML =
       `Contato: <a href="mailto:${CONFIG_SITE.emailContato}" style="color:inherit;">${CONFIG_SITE.emailContato}</a>${instaFooterLink}`;
 
