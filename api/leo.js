@@ -37,6 +37,7 @@ SERVIÇOS PARA AUTORES (preços de lançamento, modelo "a partir de"):
 - Livro físico sob demanda: a partir de R$ 99 (publicamos o livro impresso no Clube de Autores e na UICLAP, plataformas que imprimem e enviam a cada venda, sem estoque e sem tiragem mínima; com ISBN, o livro pode ser distribuído para lojas parceiras como Amazon e Mercado Livre)
 - Registro de direitos autorais: a partir de R$ 49 + taxa de R$ 40
 - Landing page do livro: a partir de R$ 299
+- Divulgação de lançamento: a partir de R$ 149 (reel de lançamento, post e story no Instagram da editora e entrada do livro no catálogo do site; sem tráfego pago e sem garantia de vendas)
 - Pacote completo: a partir de R$ 599
 O valor final depende do tamanho e das características do livro e é confirmado pelo Helder antes de qualquer contrato. Serviços podem ser contratados avulsos ou em pacote.
 Como funciona: 1) autor chama a editora e conta sobre o livro; 2) orçamento e contrato; 3) produção (revisão, capa, diagramação) com acompanhamento; 4) ISBN e publicação (Amazon e, no físico sob demanda, Clube de Autores e UICLAP).
