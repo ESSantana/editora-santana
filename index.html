@@ -822,7 +822,7 @@
 
           <article class="service-card">
             <h3>Livro físico sob demanda</h3>
-            <p>Seu livro impresso cadastrado para imprimir só quando vende, sem estoque e sem tiragem mínima.</p>
+            <p>Publicamos seu livro impresso no Clube de Autores e na UICLAP: ele é impresso e enviado a cada venda, sem estoque e sem tiragem mínima, e com ISBN pode ser distribuído para lojas parceiras como Amazon e Mercado Livre.</p>
             <div class="service-price">a partir de<strong>R$ 99</strong></div>
           </article>
 
@@ -873,7 +873,7 @@
           <div class="step-card">
             <div class="step-number">4</div>
             <h3>Registro e publicação</h3>
-            <p>Registramos o ISBN e publicamos o seu livro para chegar ao leitor.</p>
+            <p>Registramos o ISBN e publicamos o seu livro — na Amazon e, no físico sob demanda, no Clube de Autores e na UICLAP — para chegar ao leitor.</p>
           </div>
         </div>
 
@@ -1479,7 +1479,7 @@
             '• Publicação na Amazon: a partir de R$ 99\n' +
             '• Book trailer / reel de lançamento: a partir de R$ 69\n' +
             '• Sinopse + contracapa: a partir de R$ 49\n' +
-            '• Livro físico sob demanda: a partir de R$ 99\n' +
+            '• Livro físico sob demanda (Clube de Autores e UICLAP): a partir de R$ 99\n' +
             '• Registro de direitos autorais: a partir de R$ 49 + taxa de R$ 40\n' +
             '• Landing page do livro: a partir de R$ 299\n' +
             '• Pacote completo: a partir de R$ 599\n\n' +
@@ -1491,7 +1491,7 @@
             '1️⃣ Você chama a editora e conta sobre o seu livro: tema, tamanho e em que etapa ele está.\n' +
             '2️⃣ A gente combina tudo: avaliamos o material, fechamos o orçamento e formalizamos com contrato.\n' +
             '3️⃣ Seu livro é produzido: passa por revisão, capa e diagramação, com você acompanhando.\n' +
-            '4️⃣ Registro e publicação: registramos o ISBN e publicamos o seu livro para chegar ao leitor.'
+            '4️⃣ Registro e publicação: registramos o ISBN e publicamos o seu livro — na Amazon e, no físico sob demanda, no Clube de Autores e na UICLAP, que imprimem e enviam a cada venda, sem estoque.'
         },
         orcamento: {
           pergunta: 'Quero pedir um orçamento',
@@ -1502,7 +1502,7 @@
         },
         avulso: {
           pergunta: 'Vocês fazem só capa/diagramação?',
-          html: 'Fazemos, sim! Você pode contratar só o serviço que precisa — capa, diagramação, revisão, ISBN com ficha, publicação na Amazon, book trailer, sinopse + contracapa, livro físico sob demanda, registro de direitos autorais ou landing page do livro — ou o pacote completo, do arquivo ao leitor. Na aba "Publique seu livro" do site tem todos os preços de lançamento.'
+          html: 'Fazemos, sim! Você pode contratar só o serviço que precisa — capa, diagramação, revisão, ISBN com ficha, publicação na Amazon, book trailer, sinopse + contracapa, livro físico sob demanda no Clube de Autores e na UICLAP, registro de direitos autorais ou landing page do livro — ou o pacote completo, do arquivo ao leitor. Na aba "Publique seu livro" do site tem todos os preços de lançamento.'
         }
       };
 
@@ -1568,7 +1568,7 @@
         if (/(preco|precos|quanto custa|valor|custa|pacote)/.test(t)) { chave = 'precos'; }
         else if (/(orcamento|contratar|publicar meu|quero publicar)/.test(t)) { chave = 'orcamento'; }
         else if (/(como funciona|passos|etapas|processo)/.test(t)) { chave = 'comoFunciona'; }
-        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente|trailer|reel|sinopse|contracapa|landing|sob demanda|direitos autorais|registro)/.test(t)) { chave = 'avulso'; }
+        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente|trailer|reel|sinopse|contracapa|landing|sob demanda|clube de autores|uiclap|fisico|impresso|direitos autorais|registro)/.test(t)) { chave = 'avulso'; }
         else if (/(comprar|amazon|onde compro|adquirir|livro)/.test(t)) { chave = 'comprar'; }
         else if (/(matematica|6o|9o|ano|aluno|escola)/.test(t)) { chave = 'matematica'; }
         addMsg(chave ? RESPOSTAS[chave].html : PADRAO, 'bot');
