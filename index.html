@@ -71,7 +71,8 @@
           categoria: "educacao",
           imagemCapa: "./capa-matematica.svg",
           sinopse: "Matemática básica em prática.",
-          linkLivro: "https://a.co/d/0i248EgI",
+          descricao: "Feito para alunos do 6º ao 9º ano que querem entender a matemática de verdade: explicações simples, passo a passo, sem depender de decoreba. Também ajuda pais e mães que querem acompanhar os estudos dos filhos.",
+          linkLivro: "https://www.amazon.com.br/dp/B0HKC1S1WZ",
           amostraTexto: "Amostra disponível na Amazon.",
           avaliacao: 5,
           totalAvaliacoes: ""
@@ -82,7 +83,8 @@
           categoria: "educacao",
           imagemCapa: "./capa-caderno.svg",
           sinopse: "Matemática básica no papel.",
-          linkLivro: "https://a.co/d/0c6ORUv4",
+          descricao: "O caderno de exercícios que acompanha o livro Matemática: A Luz da Ciência. Pratique os exercícios essenciais direto no papel e fixe o conteúdo com mais segurança.",
+          linkLivro: "https://www.amazon.com.br/dp/B0HWG96C4D",
           amostraTexto: "Amostra disponível na Amazon.",
           avaliacao: 5,
           totalAvaliacoes: ""
@@ -93,6 +95,7 @@
           categoria: "educacao",
           imagemCapa: "./capa-ansiedade.svg",
           sinopse: "Estoicismo no cotidiano.",
+          descricao: "Um livro sobre estoicismo aplicado ao dia a dia, para viver com menos ansiedade e mais paz. Ainda não está à venda: em breve na Editora Santana.",
           linkLivro: "#catalogo",
           amostraTexto: "Amostra ainda não disponível...",
           avaliacao: null,
@@ -570,6 +573,53 @@
     }
     .reader-content { padding: 2rem; overflow-y: auto; font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.8; white-space: pre-line; }
 
+    /* Página de detalhe do livro (estilo Amazon / landing page) */
+    .book-detail-modal {
+      background: var(--bg-paper); max-width: 960px; width: 100%; max-height: 92vh;
+      border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.35);
+    }
+    .book-detail-scroll { overflow-y: auto; }
+    .book-detail-grid {
+      display: grid; grid-template-columns: minmax(240px, 360px) 1fr;
+      gap: 2.25rem; padding: 2rem;
+    }
+    .book-detail-cover {
+      background: #F3EFE9; border-radius: 10px; padding: 1.5rem;
+      display: flex; align-items: flex-start; justify-content: center;
+    }
+    .book-detail-cover img {
+      max-width: 100%; width: auto; height: auto; object-fit: contain;
+      border-radius: 4px; box-shadow: 0 18px 36px -16px rgba(28,25,23,0.45);
+    }
+    .book-detail-info h3 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12; margin: 0.35rem 0 0.4rem; }
+    .book-detail-info .book-rating { margin-bottom: 1rem; }
+    .book-detail-section { margin-top: 1.4rem; }
+    .book-detail-section h4 {
+      font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-color);
+      margin-bottom: 0.45rem;
+    }
+    .book-detail-section p { font-family: 'Lora', serif; font-size: 1.02rem; color: var(--text-ink); }
+    .book-detail-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .book-detail-actions .btn { padding: 0.85rem 1.4rem; font-size: 0.95rem; }
+    .coming-soon-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      background: var(--accent-color); color: #FFF;
+      padding: 0.28rem 0.7rem; border-radius: 999px; margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .book-cover-btn, .book-title-btn {
+      background: none; border: none; padding: 0; margin: 0; cursor: pointer;
+      font: inherit; color: inherit; text-align: left; width: 100%;
+    }
+    .book-title-btn:hover { color: var(--accent-color); }
+    @media (max-width: 720px) {
+      .book-detail-grid { grid-template-columns: 1fr; gap: 1.4rem; padding: 1.4rem; }
+      .book-detail-cover img { max-height: 380px; }
+    }
+
     .author-modal {
       background: var(--bg-paper);
       max-width: 480px;
@@ -758,6 +808,36 @@
             <div class="service-price">a partir de<strong>R$ 99</strong></div>
           </article>
 
+          <article class="service-card">
+            <h3>Book trailer / reel de lançamento</h3>
+            <p>Vídeo curto de divulgação do seu livro, pronto para postar no Instagram no lançamento.</p>
+            <div class="service-price">a partir de<strong>R$ 99</strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Sinopse + contracapa</h3>
+            <p>O texto que vende o seu livro: sinopse chamativa para a contracapa e para a página de venda.</p>
+            <div class="service-price">a partir de<strong>R$ 79</strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Livro físico sob demanda</h3>
+            <p>Seu livro impresso cadastrado para imprimir só quando vende, sem estoque e sem tiragem mínima.</p>
+            <div class="service-price">a partir de<strong>R$ 99</strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Registro de direitos autorais</h3>
+            <p>Registro oficial da sua obra, a prova de que o livro é seu, feito do jeito certo.</p>
+            <div class="service-price">a partir de<strong>R$ 79<span class="per"> + taxa de R$ 40</span></strong></div>
+          </article>
+
+          <article class="service-card">
+            <h3>Landing page do livro</h3>
+            <p>Uma página na internet só do seu livro, com capa, sinopse e botão de compra para divulgar onde quiser.</p>
+            <div class="service-price">a partir de<strong>R$ 399</strong></div>
+          </article>
+
           <article class="service-card service-card-featured">
             <span class="launch-badge">Pacote completo</span>
             <h3>Tudo junto, do arquivo ao leitor</h3>
@@ -886,16 +966,34 @@
   </footer>
 
   <div class="modal-backdrop" id="readerModal" onclick="closeReader()">
-    <div class="reader-modal" onclick="event.stopPropagation()">
+    <div class="book-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
       <div class="reader-header">
-        <div>
-          <span id="modalCollection" style="font-size:0.75rem; font-weight:600; text-transform:uppercase; color:#57534E;"></span>
-          <h3 id="modalTitle" style="font-size:1.35rem;"></h3>
-          <div id="modalAuthorWrap"></div>
-        </div>
+        <span id="modalCollection" style="font-size:0.75rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#57534E;"></span>
         <button class="btn btn-outline" onclick="closeReader()" style="padding:0.4rem 0.85rem;">Fechar</button>
       </div>
-      <div class="reader-content" id="modalBody"></div>
+      <div class="book-detail-scroll">
+        <div class="book-detail-grid">
+          <div class="book-detail-cover" id="modalCover"></div>
+          <div class="book-detail-info">
+            <h3 id="modalTitle"></h3>
+            <div id="modalAuthorWrap"></div>
+            <div id="modalRating"></div>
+            <div class="book-detail-section">
+              <h4>Sinopse</h4>
+              <p id="modalSinopse"></p>
+            </div>
+            <div class="book-detail-section">
+              <h4>Descrição do livro</h4>
+              <p id="modalDescricao"></p>
+            </div>
+            <div class="book-detail-section">
+              <h4>Amostra</h4>
+              <p id="modalAmostra"></p>
+            </div>
+            <div class="book-detail-actions" id="modalActions"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1119,16 +1217,17 @@
         !/^javascript:/i.test(linkLimpo);
 
       const botaoAcessoHtml = temLinkValido
-        ? `<a href="${linkLimpo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acessar Livro</a>`
+        ? `<a href="${linkLimpo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Comprar na Amazon</a>`
         : `<span class="btn btn-disabled" aria-disabled="true">Em breve</span>`;
 
-      const capaHtml = livro.imagemCapa
+      const capaInternaHtml = livro.imagemCapa
         ? `<div class="book-cover-frame"><img src="${livro.imagemCapa}" alt="${livro.titulo}" class="book-cover-img"></div>`
         : `<div class="book-cover" style="background-color: ${corTema};">
              <span class="cover-badge">${nomeColecao}</span>
              <div class="cover-title">${livro.titulo}</div>
              <div class="cover-imprint">${CONFIG_SITE.nomeEditora}</div>
            </div>`;
+      const capaHtml = `<button type="button" class="book-cover-btn" onclick="openBookDetail(${index})" aria-label="Ver detalhes de ${escapeAttr(livro.titulo)}">${capaInternaHtml}</button>`;
 
       const card = document.createElement('article');
       card.className = 'book-card';
@@ -1143,12 +1242,12 @@
         ${capaHtml}
         <div class="book-body">
           <span class="collection-pill" style="background-color: ${corTema};">${nomeColecao}</span>
-          <h3 class="book-title">${livro.titulo}</h3>
+          <h3 class="book-title"><button type="button" class="book-title-btn" onclick="openBookDetail(${index})">${livro.titulo}</button></h3>
           ${autorTexto}
           ${renderStars(livro.avaliacao, livro.totalAvaliacoes)}
           <p class="book-synopsis">${livro.sinopse}</p>
           <div class="book-actions">
-            <button class="btn btn-outline" onclick="openReader(${index})">Ler Amostra</button>
+            <button class="btn btn-outline" onclick="openBookDetail(${index})">Ver detalhes</button>
             ${botaoAcessoHtml}
           </div>
         </div>
@@ -1217,20 +1316,60 @@
       event.target.reset();
     }
 
-    function openReader(index) {
-      const livro = CONFIG_SITE.livros[index];
-      document.getElementById('modalCollection').textContent = livro.categoria === 'educacao' ? 'Santana Educação' : 'Santana Histórias';
-      document.getElementById('modalTitle').textContent = livro.titulo;
-      document.getElementById('modalAuthorWrap').innerHTML = livro.autor
-        ? `<button type="button" class="author-link" style="margin-bottom:0;" onclick="closeReader(); openAuthorModal('${escapeAttr(livro.autor)}')">${livro.autor}</button>`
-        : '';
-      document.getElementById('modalBody').textContent = livro.amostraTexto;
-      document.getElementById('readerModal').classList.add('open');
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+
+    function openBookDetail(index) {
+      const livro = CONFIG_SITE.livros[index];
+      if (!livro) return;
+      const isEdu = livro.categoria === 'educacao';
+      const corTema = isEdu ? CONFIG_SITE.corEducacao : CONFIG_SITE.corHistorias;
+      const nomeColecao = isEdu ? 'Santana Educação' : 'Santana Histórias';
+      const linkLimpo = (livro.linkLivro || '').trim();
+      const temLinkValido =
+        linkLimpo !== '' &&
+        linkLimpo !== '#' &&
+        linkLimpo !== '#catalogo' &&
+        !/^javascript:/i.test(linkLimpo);
+
+      document.getElementById('modalCollection').textContent = 'Coleção ' + nomeColecao;
+      document.getElementById('modalTitle').innerHTML =
+        escapeHtml(livro.titulo) +
+        (temLinkValido ? '' : '<span class="coming-soon-badge">Em breve</span>');
+      document.getElementById('modalAuthorWrap').innerHTML = livro.autor
+        ? `<button type="button" class="author-link" style="margin-bottom:0;" onclick="closeReader(); openAuthorModal('${escapeAttr(livro.autor)}')">por ${escapeHtml(livro.autor)}</button>`
+        : '';
+      document.getElementById('modalRating').innerHTML = renderStars(livro.avaliacao, livro.totalAvaliacoes);
+      document.getElementById('modalCover').innerHTML = livro.imagemCapa
+        ? `<img src="${escapeHtml(livro.imagemCapa)}" alt="Capa de ${escapeHtml(livro.titulo)}">`
+        : `<div class="book-cover" style="background-color: ${corTema}; width:100%;">
+             <span class="cover-badge">${nomeColecao}</span>
+             <div class="cover-title">${escapeHtml(livro.titulo)}</div>
+             <div class="cover-imprint">${escapeHtml(CONFIG_SITE.nomeEditora)}</div>
+           </div>`;
+      document.getElementById('modalSinopse').textContent = livro.sinopse || '';
+      document.getElementById('modalDescricao').textContent = livro.descricao || livro.sinopse || '';
+      document.getElementById('modalAmostra').textContent = livro.amostraTexto || 'Amostra ainda não disponível.';
+      document.getElementById('modalActions').innerHTML = temLinkValido
+        ? `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Comprar na Amazon</a>
+           <a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler amostra na Amazon</a>`
+        : `<span class="btn btn-disabled" aria-disabled="true">Em breve</span>`;
+      document.getElementById('readerModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Compatibilidade: chamadas antigas de amostra abrem o detalhe completo.
+    function openReader(index) { openBookDetail(index); }
 
     function closeReader() {
       document.getElementById('readerModal').classList.remove('open');
+      document.body.style.overflow = '';
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeReader();
+    });
 
     function openAuthorModal(nomeAutor) {
       const info = (CONFIG_SITE.autores && CONFIG_SITE.autores[nomeAutor]) || {};
@@ -1338,6 +1477,11 @@
             '• Diagramação: a partir de R$ 1,50 por página\n' +
             '• ISBN + ficha catalográfica: R$ 129\n' +
             '• Publicação na Amazon: a partir de R$ 99\n' +
+            '• Book trailer / reel de lançamento: a partir de R$ 99\n' +
+            '• Sinopse + contracapa: a partir de R$ 79\n' +
+            '• Livro físico sob demanda: a partir de R$ 99\n' +
+            '• Registro de direitos autorais: a partir de R$ 79 + taxa de R$ 40\n' +
+            '• Landing page do livro: a partir de R$ 399\n' +
             '• Pacote completo: a partir de R$ 599\n\n' +
             'O valor final depende do tamanho e das características do seu livro e é confirmado com você antes de qualquer contrato. Quer um orçamento do seu livro?'
         },
@@ -1358,7 +1502,7 @@
         },
         avulso: {
           pergunta: 'Vocês fazem só capa/diagramação?',
-          html: 'Fazemos, sim! Você pode contratar só o serviço que precisa — capa, diagramação, revisão, ISBN com ficha ou publicação na Amazon — ou o pacote completo, do arquivo ao leitor. Na aba "Publique seu livro" do site tem todos os preços de lançamento.'
+          html: 'Fazemos, sim! Você pode contratar só o serviço que precisa — capa, diagramação, revisão, ISBN com ficha, publicação na Amazon, book trailer, sinopse + contracapa, livro físico sob demanda, registro de direitos autorais ou landing page do livro — ou o pacote completo, do arquivo ao leitor. Na aba "Publique seu livro" do site tem todos os preços de lançamento.'
         }
       };
 
@@ -1424,7 +1568,7 @@
         if (/(preco|precos|quanto custa|valor|custa|pacote)/.test(t)) { chave = 'precos'; }
         else if (/(orcamento|contratar|publicar meu|quero publicar)/.test(t)) { chave = 'orcamento'; }
         else if (/(como funciona|passos|etapas|processo)/.test(t)) { chave = 'comoFunciona'; }
-        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente)/.test(t)) { chave = 'avulso'; }
+        else if (/(capa|diagramacao|revisao|isbn|ficha|avulso|so a|somente|trailer|reel|sinopse|contracapa|landing|sob demanda|direitos autorais|registro)/.test(t)) { chave = 'avulso'; }
         else if (/(comprar|amazon|onde compro|adquirir|livro)/.test(t)) { chave = 'comprar'; }
         else if (/(matematica|6o|9o|ano|aluno|escola)/.test(t)) { chave = 'matematica'; }
         addMsg(chave ? RESPOSTAS[chave].html : PADRAO, 'bot');

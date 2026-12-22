@@ -32,6 +32,11 @@ SERVIÇOS PARA AUTORES (preços de lançamento, modelo "a partir de"):
 - Diagramação: a partir de R$ 1,50 por página
 - ISBN + ficha catalográfica: R$ 129
 - Publicação na Amazon: a partir de R$ 99
+- Book trailer / reel de lançamento: a partir de R$ 99
+- Sinopse + contracapa: a partir de R$ 79
+- Livro físico sob demanda: a partir de R$ 99
+- Registro de direitos autorais: a partir de R$ 79 + taxa de R$ 40
+- Landing page do livro: a partir de R$ 399
 - Pacote completo: a partir de R$ 599
 O valor final depende do tamanho e das características do livro e é confirmado pelo Helder antes de qualquer contrato. Serviços podem ser contratados avulsos ou em pacote.
 Como funciona: 1) autor chama a editora e conta sobre o livro; 2) orçamento e contrato; 3) produção (revisão, capa, diagramação) com acompanhamento; 4) ISBN e publicação.
