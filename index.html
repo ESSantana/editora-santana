@@ -614,6 +614,9 @@
       padding: 0.5rem;
     }
     .buy-wrap.open .buy-options { display: block; }
+    .book-actions .buy-wrap { flex: 1; }
+    .book-actions .buy-btn { width: 100%; }
+    .book-actions .buy-options { left: auto; right: 0; }
     .buy-options-title {
       font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
       letter-spacing: 0.12em; color: var(--accent-color); padding: 0.45rem 0.7rem 0.3rem;
@@ -1238,8 +1241,34 @@
         linkLimpo !== '#catalogo' &&
         !/^javascript:/i.test(linkLimpo);
 
-      const botaoAcessoHtml = temLinkValido
-        ? `<a href="${linkLimpo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Comprar na Amazon</a>`
+      const linkUiclapCard = (livro.linkFisicoUiclap || '').trim();
+      const temUiclapCard =
+        linkUiclapCard !== '' &&
+        linkUiclapCard !== '#' &&
+        !/^javascript:/i.test(linkUiclapCard);
+      const opcoesCompraCard = [];
+      if (temLinkValido) {
+        opcoesCompraCard.push(
+          `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Comprar na Amazon</strong>
+             <span>Abrir a página do livro na Amazon</span>
+           </a>`);
+      }
+      if (temUiclapCard) {
+        opcoesCompraCard.push(
+          `<a href="${escapeHtml(linkUiclapCard)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Comprar na UICLAP</strong>
+             <span>Abrir a página do livro na UICLAP</span>
+           </a>`);
+      }
+      const botaoAcessoHtml = opcoesCompraCard.length
+        ? `<span class="buy-wrap">
+             <button type="button" class="btn btn-primary buy-btn" aria-haspopup="menu" aria-expanded="false" onclick="toggleBuyOptions(event)">Comprar<span class="buy-caret" aria-hidden="true">▾</span></button>
+             <span class="buy-options" role="menu" aria-label="Opções de compra">
+               <span class="buy-options-title">Escolha como comprar</span>
+               ${opcoesCompraCard.join('')}
+             </span>
+           </span>`
         : `<span class="btn btn-disabled" aria-disabled="true">Em breve</span>`;
 
       const capaInternaHtml = livro.imagemCapa
@@ -1413,28 +1442,30 @@
     // Compatibilidade: chamadas antigas de amostra abrem o detalhe completo.
     function openReader(index) { openBookDetail(index); }
 
-    function closeBuyOptions() {
-      const wrap = document.getElementById('buyWrap');
-      if (wrap) wrap.classList.remove('open');
-      const btn = document.getElementById('buyBtn');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
+    function closeBuyOptions(exceptWrap) {
+      document.querySelectorAll('.buy-wrap.open').forEach(function (wrap) {
+        if (wrap === exceptWrap) return;
+        wrap.classList.remove('open');
+        const btn = wrap.querySelector('.buy-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
     }
 
     function toggleBuyOptions(event) {
       event.stopPropagation();
-      const wrap = document.getElementById('buyWrap');
-      const btn = document.getElementById('buyBtn');
-      if (!wrap || !btn) return;
+      const btn = event.currentTarget;
+      const wrap = btn.closest('.buy-wrap');
+      if (!wrap) return;
       const abrir = !wrap.classList.contains('open');
+      closeBuyOptions(wrap);
       wrap.classList.toggle('open', abrir);
       btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     }
 
     document.addEventListener('click', function (e) {
-      const wrap = document.getElementById('buyWrap');
-      if (wrap && wrap.classList.contains('open') && !wrap.contains(e.target)) {
-        closeBuyOptions();
-      }
+      document.querySelectorAll('.buy-wrap.open').forEach(function (wrap) {
+        if (!wrap.contains(e.target)) closeBuyOptions();
+      });
     });
 
     function closeReader() {
@@ -1445,8 +1476,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      const wrap = document.getElementById('buyWrap');
-      if (wrap && wrap.classList.contains('open')) {
+      if (document.querySelector('.buy-wrap.open')) {
         closeBuyOptions();
       } else {
         closeReader();
