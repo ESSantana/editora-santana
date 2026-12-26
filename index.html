@@ -38,10 +38,13 @@
       bannerLancamento: {
         ativo: true,
         etiqueta: "Lançamento",
-        titulo: "Matemática: A Luz da Ciência — Caderno de Questões",
-        descricao: "Pratique os exercícios essenciais direto no papel e fixe o conteúdo com mais segurança.",
+        titulo: "Menos Ansiedade, Mais Paz",
+        descricao: "Estoicismo aplicado ao dia a dia, para viver com menos ansiedade e mais paz, a partir de ensinamentos de Sêneca, Epicteto e Marco Aurélio.",
         textoBotao: "Conferir na Amazon",
-        linkBotao: "https://a.co/d/0c6ORUv4"
+        linkBotao: "https://www.amazon.com/dp/B0HWRLMXG8",
+        textoPromocao: "Promoção gratuita em breve: e-book Kindle grátis de 27 a 31 de dezembro de 2026.",
+        textoBotaoPromocao: "E-book Kindle grátis em breve",
+        linkBotaoPromocao: "https://www.amazon.com.br/dp/B0HXMVCXTP"
       },
 
       // 5. SEÇÃO "SOBRE A EDITORA"
@@ -99,6 +102,7 @@
           sinopse: "Estoicismo no cotidiano.",
           descricao: "Um livro sobre estoicismo aplicado ao dia a dia, para viver com menos ansiedade e mais paz, a partir de ensinamentos de Sêneca, Epicteto e Marco Aurélio.",
           linkLivro: "",
+          linkFisicoAmazon: "https://www.amazon.com/dp/B0HWRLMXG8",
           linkFisicoUiclap: "https://loja.uiclap.com/titulo/ua243983/",
           linkClubeAutores: "https://clubedeautores.com.br/livro/menos-ansiedade-mais-paz",
           amostraTexto: "Amostra disponível nas páginas de venda.",
@@ -297,6 +301,29 @@
     }
     .btn-launch:hover {
       background: #FFF;
+      transform: translateY(-1px);
+    }
+    .launch-promo {
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #FDE68A;
+    }
+    .launch-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.65rem;
+    }
+    .btn-launch-promo {
+      background: transparent;
+      color: #FAF8F5;
+      border-color: rgba(250, 248, 245, 0.45);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-launch-promo:hover {
+      background: rgba(250, 248, 245, 0.12);
       transform: translateY(-1px);
     }
 
@@ -1170,6 +1197,11 @@
       const btnHtml = bannerCfg.textoBotao
         ? `<a href="${bannerCfg.linkBotao || '#catalogoGridSection'}" ${targetAttr} class="btn btn-launch">${bannerCfg.textoBotao}</a>`
         : '';
+      const isExternalPromo = bannerCfg.linkBotaoPromocao && bannerCfg.linkBotaoPromocao.startsWith('http');
+      const targetAttrPromo = isExternalPromo ? 'target="_blank" rel="noopener noreferrer"' : '';
+      const btnPromoHtml = bannerCfg.textoBotaoPromocao && bannerCfg.linkBotaoPromocao
+        ? `<a href="${bannerCfg.linkBotaoPromocao}" ${targetAttrPromo} class="btn btn-launch-promo">${bannerCfg.textoBotaoPromocao}</a>`
+        : '';
 
       bannerWrap.innerHTML = `
         <div class="launch-banner">
@@ -1177,8 +1209,12 @@
             ${bannerCfg.etiqueta ? `<span class="launch-badge">${bannerCfg.etiqueta}</span>` : ''}
             <h2>${bannerCfg.titulo}</h2>
             <p>${bannerCfg.descricao}</p>
+            ${bannerCfg.textoPromocao ? `<p class="launch-promo">${bannerCfg.textoPromocao}</p>` : ''}
           </div>
-          ${btnHtml}
+          <div class="launch-actions">
+            ${btnHtml}
+            ${btnPromoHtml}
+          </div>
         </div>
       `;
     }
@@ -1257,8 +1293,13 @@
         linkLimpo !== '#catalogo' &&
         !/^javascript:/i.test(linkLimpo);
 
+      const linkAmazonFisicoCard = (livro.linkFisicoAmazon || '').trim();
       const linkUiclapCard = (livro.linkFisicoUiclap || '').trim();
       const linkClubeCard = (livro.linkClubeAutores || '').trim();
+      const temAmazonFisicoCard =
+        linkAmazonFisicoCard !== '' &&
+        linkAmazonFisicoCard !== '#' &&
+        !/^javascript:/i.test(linkAmazonFisicoCard);
       const temClubeCard =
         linkClubeCard !== '' &&
         linkClubeCard !== '#' &&
@@ -1271,6 +1312,13 @@
       if (temLinkValido) {
         opcoesCompraCard.push(
           `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Comprar na Amazon</strong>
+             <span>Abrir a página do livro na Amazon</span>
+           </a>`);
+      }
+      if (temAmazonFisicoCard) {
+        opcoesCompraCard.push(
+          `<a href="${escapeHtml(linkAmazonFisicoCard)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
              <strong>Comprar na Amazon</strong>
              <span>Abrir a página do livro na Amazon</span>
            </a>`);
@@ -1430,8 +1478,13 @@
       document.getElementById('modalSinopse').textContent = livro.sinopse || '';
       document.getElementById('modalDescricao').textContent = livro.descricao || livro.sinopse || '';
       document.getElementById('modalAmostra').textContent = livro.amostraTexto || 'Amostra ainda não disponível.';
+      const linkAmazonFisico = (livro.linkFisicoAmazon || '').trim();
       const linkUiclap = (livro.linkFisicoUiclap || '').trim();
       const linkClube = (livro.linkClubeAutores || '').trim();
+      const temAmazonFisicoValido =
+        linkAmazonFisico !== '' &&
+        linkAmazonFisico !== '#' &&
+        !/^javascript:/i.test(linkAmazonFisico);
       const temClubeValido =
         linkClube !== '' &&
         linkClube !== '#' &&
@@ -1444,6 +1497,13 @@
       if (temLinkValido) {
         opcoesCompra.push(
           `<a href="${escapeHtml(linkLimpo)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
+             <strong>Comprar na Amazon</strong>
+             <span>Abrir a página do livro na Amazon</span>
+           </a>`);
+      }
+      if (temAmazonFisicoValido) {
+        opcoesCompra.push(
+          `<a href="${escapeHtml(linkAmazonFisico)}" target="_blank" rel="noopener noreferrer" class="buy-option" role="menuitem">
              <strong>Comprar na Amazon</strong>
              <span>Abrir a página do livro na Amazon</span>
            </a>`);
@@ -1616,7 +1676,7 @@
             '📘 <a href="https://www.amazon.com.br/dp/B0HKC1S1WZ" target="_blank" rel="noopener noreferrer">Matemática: A Luz da Ciência</a>\n' +
             '📗 <a href="https://www.amazon.com.br/dp/B0HWG96C4D" target="_blank" rel="noopener noreferrer">Matemática: A Luz da Ciência — Caderno de Questões</a>\n\n' +
             'O livro físico do <em>Matemática: A Luz da Ciência</em> você compra na UICLAP ou no Clube de Autores, impresso e enviado a cada venda: <a href="https://loja.uiclap.com/titulo/ua242479/" target="_blank" rel="noopener noreferrer">Comprar na UICLAP</a> · <a href="https://clubedeautores.com.br/livro/matematica-a-luz-da-ciencia-2" target="_blank" rel="noopener noreferrer">Comprar no Clube de Autores</a>\n\n' +
-            'E o <em>Menos Ansiedade, Mais Paz</em>, sobre estoicismo no dia a dia, você compra na <a href="https://loja.uiclap.com/titulo/ua243983/" target="_blank" rel="noopener noreferrer">UICLAP</a> ou no <a href="https://clubedeautores.com.br/livro/menos-ansiedade-mais-paz" target="_blank" rel="noopener noreferrer">Clube de Autores</a>. 📚'
+            'E o <em>Menos Ansiedade, Mais Paz</em>, lançamento da editora sobre estoicismo no dia a dia, você compra na <a href="https://www.amazon.com/dp/B0HWRLMXG8" target="_blank" rel="noopener noreferrer">Amazon</a>, na <a href="https://loja.uiclap.com/titulo/ua243983/" target="_blank" rel="noopener noreferrer">UICLAP</a> ou no <a href="https://clubedeautores.com.br/livro/menos-ansiedade-mais-paz" target="_blank" rel="noopener noreferrer">Clube de Autores</a>. Promoção gratuita em breve: e-book Kindle grátis de 27 a 31 de dezembro de 2026 na <a href="https://www.amazon.com.br/dp/B0HXMVCXTP" target="_blank" rel="noopener noreferrer">Amazon</a>. 📚'
         },
         matematica: {
           pergunta: 'Para quem é o livro de matemática?',
