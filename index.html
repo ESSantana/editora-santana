@@ -534,6 +534,7 @@
     .form-group { margin-bottom: 1.1rem; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
     .form-group input,
+    .form-group select,
     .form-group textarea {
       width: 100%;
       padding: 0.72rem 0.9rem;
@@ -546,6 +547,7 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .form-group input:focus,
+    .form-group select:focus,
     .form-group textarea:focus,
     .search-input:focus {
       outline: none;
@@ -968,6 +970,23 @@
 
     <section id="tab-contato" class="tab-panel">
       <div class="section-wrap">
+        <div class="form-card" style="margin-bottom:1.5rem;">
+          <h2>Publique seu livro</h2>
+          <p class="sub">Conte do seu livro e peça um orçamento particular, sem compromisso. A gente responde pelo contato que você deixar.</p>
+          <form onsubmit="handleOrcamento(event)">
+            <div class="form-group"><label for="orcNome">Seu nome</label><input type="text" id="orcNome" required placeholder="Como podemos te chamar?" /></div>
+            <div class="form-group"><label for="orcInstagram">Seu Instagram</label><input type="text" id="orcInstagram" placeholder="@seuusuario" /></div>
+            <div class="form-group"><label for="orcEmail">Seu e-mail</label><input type="email" id="orcEmail" placeholder="seu@email.com" /></div>
+            <div class="form-group"><label for="orcTitulo">Título do livro</label><input type="text" id="orcTitulo" required placeholder="Nome do seu livro" /></div>
+            <div class="form-group"><label for="orcPaginas">Quantidade de páginas</label><input type="number" id="orcPaginas" min="1" required placeholder="Ex.: 240" /></div>
+            <div class="form-group"><label for="orcGenero">Gênero</label><input type="text" id="orcGenero" placeholder="Romance, poesia, técnico..." /></div>
+            <div class="form-group"><label for="orcPronto">O que você já tem pronto</label><select id="orcPronto"><option>Manuscrito pronto</option><option>Manuscrito em revisão</option><option>Capa pronta</option><option>ISBN pronto</option><option>Só ideia</option></select></div>
+            <div class="form-group"><label for="orcFormato">Quer publicar como</label><select id="orcFormato"><option>E-book e físico</option><option>Só físico</option><option>Só e-book</option></select></div>
+            <div class="form-group"><label for="orcMensagem">Mensagem</label><textarea id="orcMensagem" placeholder="Conta rapidinho do seu livro..."></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Pedir orçamento</button>
+          </form>
+          <div class="status-msg" id="orcamentoStatus">Pedido recebido! Obrigado pela confiança. A Editora Santana vai te responder pelo contato informado.</div>
+        </div>
         <div class="form-card">
           <h2>Contato</h2>
           <p class="sub" id="contactInfoText"></p>
@@ -1428,6 +1447,34 @@
     function clearSearch() {
       document.getElementById('searchInput').value = '';
       runSearch();
+    }
+
+
+    async function handleOrcamento(event) {
+      event.preventDefault();
+      const dados = {
+        nome: document.getElementById('orcNome').value.trim(),
+        instagram: document.getElementById('orcInstagram').value.trim(),
+        email: document.getElementById('orcEmail').value.trim(),
+        titulo: document.getElementById('orcTitulo').value.trim(),
+        paginas: document.getElementById('orcPaginas').value,
+        genero: document.getElementById('orcGenero').value.trim(),
+        pronto: document.getElementById('orcPronto').value,
+        formato: document.getElementById('orcFormato').value,
+        mensagem: document.getElementById('orcMensagem').value.trim()
+      };
+      try {
+        const resposta = await fetch('https://editora-automacao.vercel.app/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dados)
+        });
+        if (!resposta.ok) throw new Error('falha');
+        document.getElementById('orcamentoStatus').classList.add('show');
+        event.target.reset();
+      } catch (e) {
+        alert('Não consegui enviar agora. Chama a gente no Instagram @editorasantanabr ou pelo e-mail editorasantana.oficial@gmail.com.');
+      }
     }
 
     function handleContact(event) {
